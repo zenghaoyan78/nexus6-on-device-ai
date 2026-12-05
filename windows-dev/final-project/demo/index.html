@@ -1,0 +1,239 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<title>Nexus 6 · Voice console</title>
+<style>
+:root {
+  font: 16px/1.45 "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  color: #edf4ef; background: #0f1919;
+  --line: #374847; --muted: #b3c4bf; --accent: #9ee6bc; --danger: #ffaaa0;
+}
+* { box-sizing: border-box }
+body { margin: 0 auto; max-width: 1560px; padding: 24px clamp(18px,4vw,68px) 40px }
+header, .meta, .signal, .row, .card-meta { display: flex; align-items: center; gap: 12px }
+header { justify-content: space-between; flex-wrap: wrap; border-bottom: 1px solid var(--line); padding-bottom: 18px }
+h1 { font-size: clamp(23px,2.5vw,36px); font-weight: 580; margin: 0; letter-spacing: -.045em }
+.meta { flex-wrap: wrap; color: var(--muted); font-weight: 550 }
+#mode { padding: 4px 11px; border: 1px solid var(--line); border-radius: 20px; font-size: 14px }
+#restart { color: var(--accent); border: 1px solid #5c8071; background: transparent; border-radius: 8px; font: inherit; padding: 4px 12px; cursor: pointer }
+#connection { color: #f5d499 }
+#connection.online { color: var(--accent) }
+#latency { color: var(--muted); font-size: .92rem; margin: 8px 0 }
+#detail { color: var(--muted); font-size: 14px; margin: 8px 0 }
+#detail:empty { display: none }
+.signal { justify-content: space-between; margin: 24px 0; padding: clamp(22px,3.7vw,60px); background: #1b302e; border: 1px solid #344b47; border-radius: 22px; min-height: clamp(195px,25vh,310px) }
+.signal[data-kind=cancelled], .signal[data-kind=error] { --accent: var(--danger) }
+.signal-text { min-width: 0 }
+.kicker, .type { color: var(--muted); font: 650 .81rem/1.4 "SFMono-Regular", Consolas, monospace; letter-spacing: .105em; text-transform: uppercase }
+h2 { font-size: clamp(22px,2vw,32px); font-weight: 560; letter-spacing: -.035em; margin: 0 0 15px }
+#headline { font-size: clamp(34px,5vw,76px); letter-spacing: -.055em; line-height: 1.07; margin: 7px 0 12px }
+#cue { color: var(--accent); font-weight: 550; margin: 0 }
+.scope { display: grid; place-items: center; flex: none; width: clamp(85px,13vw,188px); aspect-ratio: 1; border-radius: 50%; position: relative; border: 1px solid #54716b; background: radial-gradient(circle, transparent 34%, #48645e 35%, transparent 36%, transparent 52%, #48645e 53%, transparent 54%) }
+.core { width: 22%; aspect-ratio: 1; border-radius: 50%; background: var(--accent); opacity: .8 }
+.ring { position: absolute; inset: 35%; border: 3px solid var(--accent); border-radius: 50%; transform: scale(0.65); opacity: 0; animation: pulse .62s ease-out forwards }
+@keyframes pulse { 12% { opacity: .95 } 100% { transform: scale(3.25); opacity: 0 } }
+.columns { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, .95fr); gap: clamp(20px,4vw,64px) }
+.panel { padding: 12px 0 }
+.cards, .feed { list-style: none; margin: 0; padding: 0 }
+.card, .empty { border: 1px solid var(--line); border-radius: 12px; padding: clamp(16px,2vw,30px); margin-bottom: 12px }
+.card { background: #eaf0db; color: #192722 }
+.card .type { color: #385447 }
+.card h3 { font-size: clamp(20px,2vw,31px); font-weight: 640; line-height: 1.22; margin: 12px 0; letter-spacing: -.035em }
+.card p { margin: 0; white-space: pre-wrap; overflow-wrap: anywhere }
+.card h3, .status { overflow-wrap: anywhere }
+.card-meta { justify-content: space-between; align-items: baseline; flex-wrap: wrap }
+.status { font-size: .86rem; color: #435649 }
+.empty { color: var(--muted); font-size: 1rem }
+.row { align-items: baseline; border-top: 1px solid var(--line); padding: 12px 0 }
+.row strong { font-weight: 540 }
+.row .marker { color: var(--accent); flex: 0 0 40px; font-family: "SFMono-Regular", Consolas, monospace; letter-spacing: 2px }
+.row.cancelled .marker, .row.error .marker { color: var(--danger) }
+.row p { color: var(--muted); font-size: .96rem; margin: 4px 0 0; overflow-wrap: anywhere }
+@media (max-width: 780px) { .columns { grid-template-columns: 1fr; gap: 4px } .signal { min-height: 175px; margin: 14px 0 } }
+@media (prefers-reduced-motion: reduce) { .ring { animation: none } }
+</style>
+</head>
+<body>
+<header><h1>Nexus 6 · Voice console</h1>
+<div class="meta"><span id="mode">Connecting</span><span id="connection" role="status">Waiting for host</span><button type="button" id="restart" hidden>Replay from start</button></div></header>
+<p id="detail"></p>
+<p id="latency" hidden></p>
+<main>
+<section class="signal" id="signal" aria-labelledby="headline">
+<div class="signal-text"><span class="kicker">Handset feedback</span><h2 id="headline" aria-live="polite">Waiting for events</h2><p id="cue">No gesture received</p></div>
+<div class="scope" id="scope" aria-hidden="true"><div class="core"></div></div>
+</section>
+<div class="columns">
+<section class="panel"><h2>Drafts</h2><ul id="cards" class="cards"><li class="empty">No drafts yet.</li></ul></section>
+<section class="panel"><h2>Device events</h2><ol id="feed" class="feed"><li class="empty">No events yet.</li></ol></section>
+</div>
+</main>
+<!-- embedded-rehearsal -->
+<script>
+'use strict';
+const labels = {
+  listening: ['Listening', '1 pulse · Microphone open', 1],
+  closed: ['Turn accepted', '2 pulses · Undo window closed', 2],
+  cancelled: ['Discarded', '3 pulses · Capture cancelled', 3],
+  transcript: ['Transcribed', 'Text received by host', 0],
+  error: ['Capture error', 'Check the handset', 0]
+};
+const connections = {
+  replaying: 'Replaying', complete: 'Replay complete', connected: 'USB connected',
+  disconnected: 'USB disconnected', error: 'Connection error'
+};
+const sources = { template: 'Local rules', model: 'Model', template_fallback: 'Local fallback', phone: 'From phone' };
+const statuses = { delivered: 'Received by phone', simulated: 'Simulated delivery', pending: 'Awaiting phone' };
+const element = id => document.getElementById(id);
+let knownEvents = null;
+let previousMode = null;
+let cardsKey, feedKey;
+let pendingPulses = [];
+let pulseTimer;
+let sourceOnline = false;
+function make(tag, text, css) {
+  const el = document.createElement(tag);
+  el.textContent = text || '';
+  if (css) el.className = css;
+  return el;
+}
+function clearPulses() {
+  clearTimeout(pulseTimer);
+  pulseTimer = undefined;
+  pendingPulses = [];
+  element('scope').querySelectorAll('.ring').forEach(el => el.remove());
+}
+function playCue() {
+  if (!pendingPulses.length) { pulseTimer = undefined; return; }
+  const [kind, remaining] = pendingPulses[0];
+  const ring = make('i', '', 'ring');
+  ring.style.borderColor = kind === 'cancelled' ? 'var(--danger)' : '#9ee6bc';
+  element('scope').append(ring);
+  setTimeout(() => ring.remove(), 680);
+  if (remaining === 1) pendingPulses.shift();
+  else pendingPulses[0][1]--;
+  pulseTimer = setTimeout(playCue, remaining === 1 ? 640 : 275);
+}
+function signal(kind, title, detail) {
+  element('signal').dataset.kind = kind;
+  element('headline').textContent = title;
+  element('cue').textContent = detail;
+}
+function render(state) {
+  const isReplay = state.mode === 'replay';
+  const online = ['connected', 'replaying', 'complete'].includes(state.connection);
+  element('mode').textContent = isReplay ? 'Fixture replay' :
+    (state.mode === 'usb-diagnostic' ? 'Diagnostic handset' : 'Live handset');
+  element('connection').textContent = connections[state.connection] || 'Unknown state';
+  element('connection').classList.toggle('online', online);
+  element('detail').textContent = state.detail || '';
+  const latency = state.latency;
+  const showLatency = !isReplay && latency?.count > 0
+    && Number.isFinite(latency.median_ms) && Number.isFinite(latency.p95_ms);
+  const summary = element('latency');
+  summary.hidden = !showLatency;
+  summary.textContent = showLatency
+    ? `Capture close to notification · Median ${(latency.median_ms / 1000).toFixed(2)} s · P95 ${(latency.p95_ms / 1000).toFixed(2)} s · ${latency.count} handset receipt${latency.count === 1 ? '' : 's'} on this host`
+    : '';
+  const events = state.events;
+  const cancelled = new Set(events.filter(e => e.kind === 'cancelled').map(e => e.utterance_id));
+  // Initial snapshots and reconnect backlogs provide history, never a live haptic cue.
+  if (online && sourceOnline && previousMode === state.mode && knownEvents && !document.hidden) {
+    for (const e of events) {
+      const count = labels[e.kind]?.[2];
+      if (!knownEvents.has(e.event_id) && count) pendingPulses.push([e.kind, count]);
+    }
+    if (pulseTimer === undefined && pendingPulses.length) playCue();
+  } else { clearPulses(); }
+  previousMode = state.mode;
+  knownEvents = new Set(events.map(e => e.event_id));
+  sourceOnline = online;
+  const last = events[events.length - 1];
+  if (!online) signal('offline', 'Handset unavailable', 'Showing saved events');
+  else if (!last) signal('idle', 'Waiting for events', isReplay ? 'Fixture replay' : 'Waiting for handset feedback');
+  else {
+    const label = labels[last.kind] || ['Device event', last.kind, 0];
+    signal(last.kind, label[0], label[1]);
+  }
+  const visibleCards = state.cards.filter(c => !cancelled.has(c.utterance_id)).slice().reverse();
+  const nextCardsKey = JSON.stringify(visibleCards);
+  if (nextCardsKey !== cardsKey) {
+    cardsKey = nextCardsKey;
+    const items = visibleCards.map(c => {
+      const card = make('li', '', 'card');
+      const meta = make('div', '', 'card-meta');
+      const delivery = [sources[c.source], statuses[c.status] || c.status].filter(Boolean).join(' · ');
+      meta.append(make('span', c.type + ' draft', 'type'), make('span', delivery, 'status'));
+      card.append(meta, make('h3', c.title), make('p', c.body));
+      return card;
+    });
+    element('cards').replaceChildren(...(items.length ? items : [make('li', 'No drafts yet.', 'empty')]));
+  }
+  const recent = events.slice(-9).reverse();
+  const nextFeedKey = JSON.stringify(recent) + JSON.stringify([...cancelled]);
+  if (nextFeedKey !== feedKey) {
+    feedKey = nextFeedKey;
+    const rows = recent.map(e => {
+      const label = labels[e.kind] || ['Device event', e.kind, 0];
+      const row = make('li', '', 'row ' + e.kind);
+      const note = make('div');
+      note.append(make('strong', label[0]));
+      if (e.kind === 'transcript' && e.text && !cancelled.has(e.utterance_id)) note.append(make('p', e.text));
+      row.append(make('span', label[2] ? '•'.repeat(label[2]) : '–', 'marker'), note);
+      return row;
+    });
+    element('feed').replaceChildren(...(rows.length ? rows : [make('li', 'No events yet.', 'empty')]));
+  }
+}
+async function poll() {
+  const controller = new AbortController();
+  const timeout = setTimeout(() => controller.abort(), 3500);
+  try {
+    const res = await fetch('/api/state', {cache: 'no-store', signal: controller.signal});
+    if (!res.ok) throw new Error('Host unavailable');
+    render(await res.json());
+  } catch {
+    sourceOnline = false;
+    clearPulses();
+    element('connection').textContent = 'Host disconnected';
+    element('connection').classList.remove('online');
+    element('detail').textContent = '';
+    signal('offline', 'Host unavailable', 'Waiting to reconnect');
+  } finally {
+    clearTimeout(timeout);
+    setTimeout(poll, 300);
+  }
+}
+document.addEventListener('visibilitychange', () => {
+  sourceOnline = false;
+  clearPulses();
+});
+const embedded = element('rehearsal-data');
+if (embedded) {
+  const frames = JSON.parse(embedded.textContent);
+  const restart = element('restart');
+  restart.hidden = false;
+  let timer;
+  function play() {
+    clearTimeout(timer);
+    clearPulses();
+    knownEvents = null;
+    let index = 0;
+    function next() {
+      const frame = frames[index++];
+      render(frame.state);
+      if (index < frames.length) timer = setTimeout(next, frame.duration_ms);
+    }
+    next();
+  }
+  restart.addEventListener('click', play);
+  play();
+} else {
+  poll();
+}
+</script>
+</body>
+</html>
