@@ -1,0 +1,15 @@
+.runtime/
+__pycache__/
+*.py[cod]
+.env
+.env.*
+*.jks
+*.keystore
+*.wav
+*.pcm
+*.db
+*.sqlite*
+*.apk
+*.zip
+*.tar
+.DS_Store
