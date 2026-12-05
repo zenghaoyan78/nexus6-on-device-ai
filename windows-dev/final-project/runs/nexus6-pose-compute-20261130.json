@@ -1,0 +1,80 @@
+{
+  "device": "Nexus 6 / Android 7.1.1 / N6F27M / armeabi-v7a",
+  "source_sha256": "af123ec90a7fde70841f3ba501deb526ef51f6731ea7b5eebecbec6e7c80be1c",
+  "run": "Android ART app_process; fresh process per row, awake on USB power, float32. No sensor collection or model-file load in timed calls.",
+  "input": "30 frames x 6 axes. Seeded synthetic data and untrained weights. Valid convolutions with 8 output channels, widths 5 and 3, averaged linear head. 457 parameters.",
+  "timing": "First forward pass after initialization, then 100 unmeasured warmups and 400 separately timed forward passes per process. Nanoseconds. Cross-checked checksum on host.",
+  "trials": [
+    {
+      "first_ns": 2752969,
+      "p50_ns": 68594,
+      "p95_ns": 71979,
+      "checksum": -22.980168104171753
+    },
+    {
+      "first_ns": 1455781,
+      "p50_ns": 70312,
+      "p95_ns": 73854,
+      "checksum": -22.980168104171753
+    },
+    {
+      "first_ns": 1482396,
+      "p50_ns": 68958,
+      "p95_ns": 71667,
+      "checksum": -22.980168104171753
+    }
+  ],
+  "previous_physical_trials": {
+    "method": "Separate analysis of the November 30 recorded B sessions. Hardware near event time minus delivery time of the wake callback that opened this proximity window. May differ from time available to the first raw IMU sample. Only accepted gestures are observable here.",
+    "sessions": [
+      {
+        "source": "session_05.csv",
+        "wake": "tilt",
+        "interactive_at_trigger": 1,
+        "lead_ms": 96
+      },
+      {
+        "source": "session_05.csv",
+        "wake": "tilt",
+        "interactive_at_trigger": 1,
+        "lead_ms": 29
+      },
+      {
+        "source": "session_05.csv",
+        "wake": "tilt",
+        "interactive_at_trigger": 1,
+        "lead_ms": 223
+      },
+      {
+        "source": "session_05.csv",
+        "wake": "tilt",
+        "interactive_at_trigger": 1,
+        "lead_ms": 79
+      },
+      {
+        "source": "session_22.csv",
+        "wake": "tilt",
+        "interactive_at_trigger": 1,
+        "lead_ms": 402
+      },
+      {
+        "source": "session_22.csv",
+        "wake": "tilt",
+        "interactive_at_trigger": 1,
+        "lead_ms": 97
+      },
+      {
+        "source": "session_28.csv",
+        "wake": "pickup",
+        "interactive_at_trigger": 0,
+        "lead_ms": 830
+      },
+      {
+        "source": "session_28.csv",
+        "wake": "pickup",
+        "interactive_at_trigger": 0,
+        "lead_ms": 1082
+      }
+    ]
+  }
+}

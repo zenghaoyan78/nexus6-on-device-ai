@@ -1,0 +1,77 @@
+{
+  "protocol": "pose-pilot-v1",
+  "participant": "P01",
+  "context": {
+    "posture": "seated",
+    "participant_motion": "stationary",
+    "phone_hand": "right"
+  },
+  "context_source": "Participant reported these conditions for this completed six-trial round.",
+  "trials": [
+    {
+      "session": "session_27",
+      "step": 1,
+      "task": "hand_face",
+      "y": 1,
+      "usable_six_axis_frames": 742,
+      "total_frames": 750,
+      "b_would_open_after_start_s": [
+        4.7,
+        6.172
+      ]
+    },
+    {
+      "session": "session_17",
+      "step": 2,
+      "task": "hand_view",
+      "y": 0,
+      "usable_six_axis_frames": 741,
+      "total_frames": 750,
+      "b_would_open_after_start_s": [
+        1.358
+      ]
+    },
+    {
+      "session": "session_19",
+      "step": 3,
+      "task": "pocket_view",
+      "y": 0,
+      "usable_six_axis_frames": 741,
+      "total_frames": 750,
+      "b_would_open_after_start_s": []
+    },
+    {
+      "session": "session_10",
+      "step": 4,
+      "task": "pocket_face",
+      "y": 1,
+      "usable_six_axis_frames": 741,
+      "total_frames": 750,
+      "b_would_open_after_start_s": [
+        1.236,
+        10.616
+      ]
+    },
+    {
+      "session": "session_13",
+      "step": 5,
+      "task": "hand_pocket",
+      "y": 0,
+      "usable_six_axis_frames": 741,
+      "total_frames": 750,
+      "b_would_open_after_start_s": []
+    },
+    {
+      "session": "session_03",
+      "step": 6,
+      "task": "hand_face",
+      "y": 1,
+      "usable_six_axis_frames": 741,
+      "total_frames": 750,
+      "b_would_open_after_start_s": [
+        7.619
+      ]
+    }
+  ],
+  "interpretation": "The intent label applies to the trial. Rule-B gates below are microphone-free prospective decisions during the full 15 seconds, including setup. The intended gesture onset and endpoint were not independently timestamped. Duplicate dry gates do not imply that a live voice session would open twice. Only reviewed, confirmed trials are included."
+}

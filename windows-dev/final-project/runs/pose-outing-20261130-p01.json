@@ -1,0 +1,120 @@
+{
+  "session": "session_06",
+  "participant": "P01",
+  "role": "development",
+  "review": "confirmed_segments",
+  "window_s": 600,
+  "event_rows": 62259,
+  "ordinary_exposure_s": 533.843,
+  "ordinary_false_episode_times_ms": [
+    554114
+  ],
+  "audio_opened": false,
+  "attempts": [
+    {
+      "index": 1,
+      "start_s": 20.079,
+      "end_s": 28.079,
+      "rule_hit": true,
+      "wake_near_cue": false,
+      "contact_times_s": [
+        22.991
+      ],
+      "gate_times_s": [
+        23.117
+      ],
+      "screen_interactive_at_gate": [
+        true
+      ]
+    },
+    {
+      "index": 2,
+      "start_s": 411.183,
+      "end_s": 419.183,
+      "rule_hit": false,
+      "wake_near_cue": null,
+      "contact_times_s": [
+        417.013
+      ],
+      "gate_times_s": [],
+      "screen_interactive_at_gate": []
+    },
+    {
+      "index": 3,
+      "start_s": 435.689,
+      "end_s": 443.689,
+      "rule_hit": true,
+      "wake_near_cue": false,
+      "contact_times_s": [
+        438.463
+      ],
+      "gate_times_s": [
+        438.596
+      ],
+      "screen_interactive_at_gate": [
+        true
+      ]
+    },
+    {
+      "index": 4,
+      "start_s": 448.74,
+      "end_s": 456.74,
+      "rule_hit": true,
+      "wake_near_cue": false,
+      "contact_times_s": [
+        450.65
+      ],
+      "gate_times_s": [
+        450.777
+      ],
+      "screen_interactive_at_gate": [
+        true
+      ]
+    }
+  ],
+  "observed_proximity_on_s": 69.539,
+  "second_attempt_detail": {
+    "tilt_sensor_s": 414.709,
+    "previous_window_closed_s": 415.26,
+    "contact_s": 417.013,
+    "contact_arrived_s": 417.15,
+    "window_end_s": 419.183,
+    "later_contact_s": 419.938,
+    "later_gate_s": 420.074,
+    "identity_of_later_motion": "unlabelled margin"
+  },
+  "ordinary_false_episode_detail": {
+    "pickup_callback_s": 553.2,
+    "screen_interactive_at_wake": false,
+    "near_sensor_s": 554.065,
+    "gate_s": 554.115,
+    "screen_interactive_at_gate": true,
+    "item_covering_sensor": "unknown"
+  },
+  "offline_comparison": {
+    "method": "Same recorded motion callbacks and continuously measured proximity edges, processed by delivery time. Use the last delivered proximity state on registration. Require a far-to-near transition physically after registration, before deadline, close on gate. A motion starts a 2.5 s window from sensor time. In the extension condition fresh motions update the deadline while the window is open. This is a sensor-only replay under reference collection, without audio lifecycle or power measurement.",
+    "current_rule": {
+      "contact_times_s": [
+        22.991,
+        419.938,
+        438.463,
+        450.65,
+        554.065
+      ],
+      "proximity_on_s": 69.36
+    },
+    "extend_on_fresh_motion": {
+      "contact_times_s": [
+        22.991,
+        341.954,
+        417.013,
+        419.938,
+        438.463,
+        450.65,
+        554.065
+      ],
+      "proximity_on_s": 89.32
+    },
+    "interpretation": "One additional in-window positive and one additional ordinary false episode. Development outing only. Confirm on independent outings, including screen-off attempts."
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "model": "vosk-model-small-en-us-0.15",
+  "clip_ms": 3500,
+  "sdk": 25,
+  "build": "N6F27M",
+  "baseline_pss_kib": 3827,
+  "model_load_ms": 3137,
+  "loaded_pss_kib": 108486,
+  "trials": [
+    {
+      "text": "one zero zero zero one",
+      "speech_confirmed_ms": 1000,
+      "closed_at_audio_ms": 3940,
+      "stop": "END",
+      "after_close_ms": 2909
+    }
+  ],
+  "process_peak_rss_kib": 161436,
+  "protocol": "One 3.5 s fixture replay paced at 20 ms per frame with appended silence, model loaded before replay. Same speech endpoint, onset buffer and decoder queue as the foreground voice trial. No microphone or gestures in replay.",
+  "apk_sha256": "dfdcb4efd31602b67f4c4fd7cfe8a5600e5ada025b3547a9eb722c1922d268d4"
+}

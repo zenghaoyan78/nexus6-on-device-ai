@@ -1,0 +1,163 @@
+{
+  "device": "Nexus 6, API 25",
+  "date_local": "2026-11-30",
+  "scope": "All six manual standby service sessions. Dry runs excluded. Last two sessions contain A and B trials after observed power-button sleeps.",
+  "metrics": "Trigger state is PowerManager.isInteractive at callback, independent of physical screen light and keyguard. First PCM time starts at the near sensor timestamp. Close-to-result uses delivery of the capture-closed and result callbacks. END indicates an energy-based speech endpoint, not a verified transcript. Proximity registration time measures app requests and cannot be interpreted as battery savings. User-reported intended attempts, negative examples, spoken references and transcripts were not paired with timestamps.",
+  "sessions": [
+    {
+      "mode": "proximity",
+      "trace": "session_18.csv",
+      "duration_ms": 12606,
+      "proximity_registered_ms": 12529,
+      "motion_windows_expired": 0,
+      "near_callbacks_while_busy": 0,
+      "triggers": []
+    },
+    {
+      "mode": "proximity",
+      "trace": "session_12.csv",
+      "duration_ms": 40068,
+      "proximity_registered_ms": 40012,
+      "motion_windows_expired": 0,
+      "near_callbacks_while_busy": 1,
+      "triggers": [
+        {
+          "interactive_at_trigger": true,
+          "near_to_first_pcm_ms": 162,
+          "audio_ms": 3720,
+          "endpoint": "END",
+          "close_to_result_ms": 4671,
+          "outcome": "decoder_result_delivered"
+        },
+        {
+          "interactive_at_trigger": true,
+          "near_to_first_pcm_ms": 270,
+          "audio_ms": 3700,
+          "endpoint": "END",
+          "close_to_result_ms": 5097,
+          "outcome": "decoder_result_delivered"
+        }
+      ]
+    },
+    {
+      "mode": "motion_first",
+      "trace": "session_22.csv",
+      "duration_ms": 21726,
+      "proximity_registered_ms": 635,
+      "motion_windows_expired": 0,
+      "near_callbacks_while_busy": 0,
+      "triggers": [
+        {
+          "interactive_at_trigger": true,
+          "near_to_first_pcm_ms": 152,
+          "audio_ms": 4260,
+          "endpoint": "END",
+          "close_to_result_ms": 4222,
+          "outcome": "decoder_result_delivered"
+        },
+        {
+          "interactive_at_trigger": true,
+          "near_to_first_pcm_ms": 268,
+          "audio_ms": 4600,
+          "endpoint": "END",
+          "outcome": "standby_stopped_before_result"
+        }
+      ]
+    },
+    {
+      "mode": "motion_first",
+      "trace": "session_05.csv",
+      "duration_ms": 143603,
+      "proximity_registered_ms": 8069,
+      "motion_windows_expired": 3,
+      "near_callbacks_while_busy": 0,
+      "triggers": [
+        {
+          "interactive_at_trigger": true,
+          "near_to_first_pcm_ms": 188,
+          "audio_ms": 3440,
+          "endpoint": "END",
+          "close_to_result_ms": 5357,
+          "outcome": "decoder_result_delivered"
+        },
+        {
+          "interactive_at_trigger": true,
+          "near_to_first_pcm_ms": 284,
+          "audio_ms": 4280,
+          "endpoint": "END",
+          "close_to_result_ms": 4529,
+          "outcome": "decoder_result_delivered"
+        },
+        {
+          "interactive_at_trigger": true,
+          "near_to_first_pcm_ms": 238,
+          "audio_ms": 4520,
+          "endpoint": "END",
+          "close_to_result_ms": 7458,
+          "outcome": "decoder_result_delivered"
+        },
+        {
+          "interactive_at_trigger": true,
+          "near_to_first_pcm_ms": 246,
+          "audio_ms": 3500,
+          "endpoint": "QUIET",
+          "outcome": "no_speech_status"
+        }
+      ]
+    },
+    {
+      "mode": "proximity",
+      "trace": "session_26.csv",
+      "duration_ms": 34002,
+      "proximity_registered_ms": 33943,
+      "motion_windows_expired": 0,
+      "near_callbacks_while_busy": 1,
+      "triggers": [
+        {
+          "interactive_at_trigger": true,
+          "near_to_first_pcm_ms": 148,
+          "audio_ms": 3720,
+          "endpoint": "END",
+          "close_to_result_ms": 4879,
+          "outcome": "decoder_result_delivered"
+        },
+        {
+          "interactive_at_trigger": false,
+          "near_to_first_pcm_ms": 171,
+          "audio_ms": 4440,
+          "endpoint": "END",
+          "close_to_result_ms": 4839,
+          "outcome": "decoder_result_delivered"
+        }
+      ]
+    },
+    {
+      "mode": "motion_first",
+      "trace": "session_28.csv",
+      "duration_ms": 45195,
+      "proximity_registered_ms": 1798,
+      "motion_windows_expired": 0,
+      "near_callbacks_while_busy": 0,
+      "triggers": [
+        {
+          "interactive_at_trigger": false,
+          "near_to_first_pcm_ms": 220,
+          "audio_ms": 4320,
+          "endpoint": "END",
+          "pickup_callback_to_near_event_ms": 830,
+          "close_to_result_ms": 5056,
+          "outcome": "decoder_result_delivered"
+        },
+        {
+          "interactive_at_trigger": false,
+          "near_to_first_pcm_ms": 252,
+          "audio_ms": 5420,
+          "endpoint": "END",
+          "pickup_callback_to_near_event_ms": 1082,
+          "close_to_result_ms": 3807,
+          "outcome": "decoder_result_delivered"
+        }
+      ]
+    }
+  ]
+}

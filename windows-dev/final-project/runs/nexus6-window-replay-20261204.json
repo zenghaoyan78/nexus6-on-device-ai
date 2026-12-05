@@ -1,0 +1,716 @@
+{
+  "rerun": "python3 final-project/scripts/replay_gate_windows.py .runtime/nexus6/imports/Nexus6-recovery.tar",
+  "device_policies": [
+    "fixed_2500"
+  ],
+  "archive_sha256": null,
+  "method": "Complete marked outings. Legacy unmarked traces use fixed 2.5 s; newer traces declare their device policy. Mixed device policies are grouped separately. Captured motion and independent reference proximity processed in callback order. Opening a window models an immediate initial proximity sample from latest delivered state. Renewal extends to latest motion's physical timestamp + 2.5 s; cap applies from initial motion. Only a fresh near edge after far can fire. Ordinary episodes use 3 s clustering and 3 s mark margins. Miss audit times are relative to the action cue. Duty is registration time / all valid exposure, not measured energy. Archive mtime sets local date.",
+  "participants": [
+    "P01"
+  ],
+  "scope": "The Nov 30 / Dec 1 P01 outings were reused for tuning. Ordinary episodes are potential false opens. Pending marks are provisional.",
+  "baseline_attempt_mismatch_sessions": [],
+  "groups": {
+    "2026-11-30_confirmed_segments": {
+      "sessions": 2,
+      "attempts": 12,
+      "ordinary_minutes": 16.949,
+      "policies": {
+        "device": {
+          "hits": 9,
+          "ordinary_episodes": 2,
+          "ordinary_per_hour": 7.08,
+          "proximity_seconds": 128.989,
+          "on_fraction": 0.1075
+        },
+        "fixed_2500": {
+          "hits": 9,
+          "ordinary_episodes": 3,
+          "ordinary_per_hour": 10.62,
+          "proximity_seconds": 128.939,
+          "on_fraction": 0.1075
+        },
+        "fixed_3000": {
+          "hits": 10,
+          "ordinary_episodes": 3,
+          "ordinary_per_hour": 10.62,
+          "proximity_seconds": 150.873,
+          "on_fraction": 0.1258
+        },
+        "renew_2500": {
+          "hits": 12,
+          "ordinary_episodes": 3,
+          "ordinary_per_hour": 10.62,
+          "proximity_seconds": 164.034,
+          "on_fraction": 0.1367
+        },
+        "renew_2500_cap_4000": {
+          "hits": 10,
+          "ordinary_episodes": 3,
+          "ordinary_per_hour": 10.62,
+          "proximity_seconds": 152.392,
+          "on_fraction": 0.127
+        }
+      }
+    },
+    "2026-12-01_confirmed_segments": {
+      "sessions": 5,
+      "attempts": 10,
+      "ordinary_minutes": 47.381,
+      "policies": {
+        "device": {
+          "hits": 5,
+          "ordinary_episodes": 4,
+          "ordinary_per_hour": 5.07,
+          "proximity_seconds": 924.337,
+          "on_fraction": 0.3082
+        },
+        "fixed_2500": {
+          "hits": 5,
+          "ordinary_episodes": 4,
+          "ordinary_per_hour": 5.07,
+          "proximity_seconds": 925.913,
+          "on_fraction": 0.3087
+        },
+        "fixed_3000": {
+          "hits": 7,
+          "ordinary_episodes": 4,
+          "ordinary_per_hour": 5.07,
+          "proximity_seconds": 1025.102,
+          "on_fraction": 0.3418
+        },
+        "renew_2500": {
+          "hits": 8,
+          "ordinary_episodes": 4,
+          "ordinary_per_hour": 5.07,
+          "proximity_seconds": 1463.356,
+          "on_fraction": 0.4879
+        },
+        "renew_2500_cap_4000": {
+          "hits": 8,
+          "ordinary_episodes": 4,
+          "ordinary_per_hour": 5.07,
+          "proximity_seconds": 1284.38,
+          "on_fraction": 0.4282
+        }
+      }
+    },
+    "2026-12-01_pending": {
+      "sessions": 1,
+      "attempts": 3,
+      "ordinary_minutes": 9.307,
+      "policies": {
+        "device": {
+          "hits": 1,
+          "ordinary_episodes": 0,
+          "ordinary_per_hour": 0.0,
+          "proximity_seconds": 22.717,
+          "on_fraction": 0.0379
+        },
+        "fixed_2500": {
+          "hits": 1,
+          "ordinary_episodes": 0,
+          "ordinary_per_hour": 0.0,
+          "proximity_seconds": 22.68,
+          "on_fraction": 0.0378
+        },
+        "fixed_3000": {
+          "hits": 2,
+          "ordinary_episodes": 0,
+          "ordinary_per_hour": 0.0,
+          "proximity_seconds": 26.538,
+          "on_fraction": 0.0442
+        },
+        "renew_2500": {
+          "hits": 2,
+          "ordinary_episodes": 0,
+          "ordinary_per_hour": 0.0,
+          "proximity_seconds": 27.469,
+          "on_fraction": 0.0458
+        },
+        "renew_2500_cap_4000": {
+          "hits": 2,
+          "ordinary_episodes": 0,
+          "ordinary_per_hour": 0.0,
+          "proximity_seconds": 26.793,
+          "on_fraction": 0.0447
+        }
+      }
+    },
+    "confirmed_segments": {
+      "sessions": 7,
+      "attempts": 22,
+      "ordinary_minutes": 64.329,
+      "policies": {
+        "device": {
+          "hits": 14,
+          "ordinary_episodes": 6,
+          "ordinary_per_hour": 5.6,
+          "proximity_seconds": 1053.326,
+          "on_fraction": 0.2509
+        },
+        "fixed_2500": {
+          "hits": 14,
+          "ordinary_episodes": 7,
+          "ordinary_per_hour": 6.53,
+          "proximity_seconds": 1054.852,
+          "on_fraction": 0.2512
+        },
+        "fixed_3000": {
+          "hits": 17,
+          "ordinary_episodes": 7,
+          "ordinary_per_hour": 6.53,
+          "proximity_seconds": 1175.975,
+          "on_fraction": 0.2801
+        },
+        "renew_2500": {
+          "hits": 20,
+          "ordinary_episodes": 7,
+          "ordinary_per_hour": 6.53,
+          "proximity_seconds": 1627.39,
+          "on_fraction": 0.3876
+        },
+        "renew_2500_cap_4000": {
+          "hits": 18,
+          "ordinary_episodes": 7,
+          "ordinary_per_hour": 6.53,
+          "proximity_seconds": 1436.773,
+          "on_fraction": 0.3422
+        }
+      }
+    },
+    "pending": {
+      "sessions": 1,
+      "attempts": 3,
+      "ordinary_minutes": 9.307,
+      "policies": {
+        "device": {
+          "hits": 1,
+          "ordinary_episodes": 0,
+          "ordinary_per_hour": 0.0,
+          "proximity_seconds": 22.717,
+          "on_fraction": 0.0379
+        },
+        "fixed_2500": {
+          "hits": 1,
+          "ordinary_episodes": 0,
+          "ordinary_per_hour": 0.0,
+          "proximity_seconds": 22.68,
+          "on_fraction": 0.0378
+        },
+        "fixed_3000": {
+          "hits": 2,
+          "ordinary_episodes": 0,
+          "ordinary_per_hour": 0.0,
+          "proximity_seconds": 26.538,
+          "on_fraction": 0.0442
+        },
+        "renew_2500": {
+          "hits": 2,
+          "ordinary_episodes": 0,
+          "ordinary_per_hour": 0.0,
+          "proximity_seconds": 27.469,
+          "on_fraction": 0.0458
+        },
+        "renew_2500_cap_4000": {
+          "hits": 2,
+          "ordinary_episodes": 0,
+          "ordinary_per_hour": 0.0,
+          "proximity_seconds": 26.793,
+          "on_fraction": 0.0447
+        }
+      }
+    }
+  },
+  "sessions": [
+    {
+      "session": "session_06",
+      "date": "2026-11-30",
+      "participant": "P01",
+      "review": "confirmed_segments",
+      "attempts": 4,
+      "exposure_ms": 599860,
+      "ordinary_ms": 533843,
+      "policies": {
+        "device": {
+          "hit_attempts": [
+            1,
+            3,
+            4
+          ],
+          "ordinary_episodes": 1,
+          "proximity_ms": 69538.991
+        },
+        "fixed_2500": {
+          "hit_attempts": [
+            1,
+            3,
+            4
+          ],
+          "ordinary_episodes": 2,
+          "proximity_ms": 69597.989
+        },
+        "fixed_3000": {
+          "hit_attempts": [
+            1,
+            3,
+            4
+          ],
+          "ordinary_episodes": 2,
+          "proximity_ms": 82597.989
+        },
+        "renew_2500": {
+          "hit_attempts": [
+            1,
+            2,
+            3,
+            4
+          ],
+          "ordinary_episodes": 2,
+          "proximity_ms": 89319.285
+        },
+        "renew_2500_cap_4000": {
+          "hit_attempts": [
+            1,
+            3,
+            4
+          ],
+          "ordinary_episodes": 2,
+          "proximity_ms": 82904.377
+        }
+      },
+      "fixed_3000_misses": [
+        {
+          "attempt": 2,
+          "motion_callbacks_in_attempt": 3,
+          "near_physical_ms": 5830,
+          "near_delivered_ms": 5967,
+          "last_window_end_ms": 4558,
+          "reason": "in_window_motion_ignored",
+          "ignored_motion_ms": 3536
+        }
+      ],
+      "device_policy": "fixed_2500",
+      "baseline_attempt_mismatches": []
+    },
+    {
+      "session": "session_21",
+      "date": "2026-11-30",
+      "participant": "P01",
+      "review": "confirmed_segments",
+      "attempts": 8,
+      "exposure_ms": 599844,
+      "ordinary_ms": 483073,
+      "policies": {
+        "device": {
+          "hit_attempts": [
+            1,
+            2,
+            4,
+            5,
+            7,
+            8
+          ],
+          "ordinary_episodes": 1,
+          "proximity_ms": 59449.858
+        },
+        "fixed_2500": {
+          "hit_attempts": [
+            1,
+            2,
+            4,
+            5,
+            7,
+            8
+          ],
+          "ordinary_episodes": 1,
+          "proximity_ms": 59340.566
+        },
+        "fixed_3000": {
+          "hit_attempts": [
+            1,
+            2,
+            4,
+            5,
+            6,
+            7,
+            8
+          ],
+          "ordinary_episodes": 1,
+          "proximity_ms": 68274.89
+        },
+        "renew_2500": {
+          "hit_attempts": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8
+          ],
+          "ordinary_episodes": 1,
+          "proximity_ms": 74714.296
+        },
+        "renew_2500_cap_4000": {
+          "hit_attempts": [
+            1,
+            2,
+            3,
+            5,
+            6,
+            7,
+            8
+          ],
+          "ordinary_episodes": 1,
+          "proximity_ms": 69488.081
+        }
+      },
+      "fixed_3000_misses": [
+        {
+          "attempt": 3,
+          "motion_callbacks_in_attempt": 4,
+          "near_physical_ms": 2061,
+          "near_delivered_ms": 2185,
+          "last_window_end_ms": 1585,
+          "reason": "in_window_motion_ignored",
+          "ignored_motion_ms": 557
+        }
+      ],
+      "device_policy": "fixed_2500",
+      "baseline_attempt_mismatches": []
+    },
+    {
+      "session": "session_23",
+      "date": "2026-12-01",
+      "participant": "P01",
+      "review": "confirmed_segments",
+      "attempts": 1,
+      "exposure_ms": 599862,
+      "ordinary_ms": 584486,
+      "policies": {
+        "device": {
+          "hit_attempts": [
+            1
+          ],
+          "ordinary_episodes": 0,
+          "proximity_ms": 112985.225
+        },
+        "fixed_2500": {
+          "hit_attempts": [
+            1
+          ],
+          "ordinary_episodes": 0,
+          "proximity_ms": 112867.088
+        },
+        "fixed_3000": {
+          "hit_attempts": [
+            1
+          ],
+          "ordinary_episodes": 0,
+          "proximity_ms": 128385.826
+        },
+        "renew_2500": {
+          "hit_attempts": [
+            1
+          ],
+          "ordinary_episodes": 0,
+          "proximity_ms": 168839.117
+        },
+        "renew_2500_cap_4000": {
+          "hit_attempts": [
+            1
+          ],
+          "ordinary_episodes": 0,
+          "proximity_ms": 151866.293
+        }
+      },
+      "fixed_3000_misses": [],
+      "device_policy": "fixed_2500",
+      "baseline_attempt_mismatches": []
+    },
+    {
+      "session": "session_07",
+      "date": "2026-12-01",
+      "participant": "P01",
+      "review": "confirmed_segments",
+      "attempts": 4,
+      "exposure_ms": 599816,
+      "ordinary_ms": 539784,
+      "policies": {
+        "device": {
+          "hit_attempts": [
+            1,
+            2
+          ],
+          "ordinary_episodes": 2,
+          "proximity_ms": 278412.215
+        },
+        "fixed_2500": {
+          "hit_attempts": [
+            1,
+            2
+          ],
+          "ordinary_episodes": 2,
+          "proximity_ms": 278145.093
+        },
+        "fixed_3000": {
+          "hit_attempts": [
+            1,
+            2,
+            4
+          ],
+          "ordinary_episodes": 2,
+          "proximity_ms": 322923.221
+        },
+        "renew_2500": {
+          "hit_attempts": [
+            1,
+            2,
+            4
+          ],
+          "ordinary_episodes": 2,
+          "proximity_ms": 474912.829
+        },
+        "renew_2500_cap_4000": {
+          "hit_attempts": [
+            1,
+            2,
+            4
+          ],
+          "ordinary_episodes": 2,
+          "proximity_ms": 413952.681
+        }
+      },
+      "fixed_3000_misses": [
+        {
+          "attempt": 3,
+          "motion_callbacks_in_attempt": 2,
+          "near_physical_ms": 7560,
+          "near_delivered_ms": 7669,
+          "last_window_end_ms": 7303,
+          "reason": "edge_after_window_expired"
+        }
+      ],
+      "device_policy": "fixed_2500",
+      "baseline_attempt_mismatches": []
+    },
+    {
+      "session": "session_15",
+      "date": "2026-12-01",
+      "participant": "P01",
+      "review": "confirmed_segments",
+      "attempts": 1,
+      "exposure_ms": 599863,
+      "ordinary_ms": 582213,
+      "policies": {
+        "device": {
+          "hit_attempts": [],
+          "ordinary_episodes": 2,
+          "proximity_ms": 222112.346
+        },
+        "fixed_2500": {
+          "hit_attempts": [],
+          "ordinary_episodes": 2,
+          "proximity_ms": 221886.331
+        },
+        "fixed_3000": {
+          "hit_attempts": [],
+          "ordinary_episodes": 2,
+          "proximity_ms": 247745.012
+        },
+        "renew_2500": {
+          "hit_attempts": [],
+          "ordinary_episodes": 2,
+          "proximity_ms": 364074.87
+        },
+        "renew_2500_cap_4000": {
+          "hit_attempts": [],
+          "ordinary_episodes": 2,
+          "proximity_ms": 318778.88
+        }
+      },
+      "fixed_3000_misses": [
+        {
+          "attempt": 1,
+          "motion_callbacks_in_attempt": 3,
+          "reason": "no_reference_near"
+        }
+      ],
+      "device_policy": "fixed_2500",
+      "baseline_attempt_mismatches": []
+    },
+    {
+      "session": "session_01",
+      "date": "2026-12-01",
+      "participant": "P01",
+      "review": "confirmed_segments",
+      "attempts": 1,
+      "exposure_ms": 599801,
+      "ordinary_ms": 584122,
+      "policies": {
+        "device": {
+          "hit_attempts": [
+            1
+          ],
+          "ordinary_episodes": 0,
+          "proximity_ms": 192253.358
+        },
+        "fixed_2500": {
+          "hit_attempts": [
+            1
+          ],
+          "ordinary_episodes": 0,
+          "proximity_ms": 194585.37
+        },
+        "fixed_3000": {
+          "hit_attempts": [
+            1
+          ],
+          "ordinary_episodes": 0,
+          "proximity_ms": 197156.927
+        },
+        "renew_2500": {
+          "hit_attempts": [
+            1
+          ],
+          "ordinary_episodes": 0,
+          "proximity_ms": 285822.791
+        },
+        "renew_2500_cap_4000": {
+          "hit_attempts": [
+            1
+          ],
+          "ordinary_episodes": 0,
+          "proximity_ms": 247145.112
+        }
+      },
+      "fixed_3000_misses": [],
+      "device_policy": "fixed_2500",
+      "baseline_attempt_mismatches": []
+    },
+    {
+      "session": "session_30",
+      "date": "2026-12-01",
+      "participant": "P01",
+      "review": "confirmed_segments",
+      "attempts": 3,
+      "exposure_ms": 599839,
+      "ordinary_ms": 552233,
+      "policies": {
+        "device": {
+          "hit_attempts": [
+            3
+          ],
+          "ordinary_episodes": 0,
+          "proximity_ms": 118574.013
+        },
+        "fixed_2500": {
+          "hit_attempts": [
+            3
+          ],
+          "ordinary_episodes": 0,
+          "proximity_ms": 118429.444
+        },
+        "fixed_3000": {
+          "hit_attempts": [
+            2,
+            3
+          ],
+          "ordinary_episodes": 0,
+          "proximity_ms": 128891.337
+        },
+        "renew_2500": {
+          "hit_attempts": [
+            1,
+            2,
+            3
+          ],
+          "ordinary_episodes": 0,
+          "proximity_ms": 169706.314
+        },
+        "renew_2500_cap_4000": {
+          "hit_attempts": [
+            1,
+            2,
+            3
+          ],
+          "ordinary_episodes": 0,
+          "proximity_ms": 152637.125
+        }
+      },
+      "fixed_3000_misses": [
+        {
+          "attempt": 1,
+          "motion_callbacks_in_attempt": 2,
+          "near_physical_ms": 738,
+          "near_delivered_ms": 842,
+          "last_window_end_ms": 600,
+          "reason": "in_window_motion_ignored",
+          "ignored_motion_ms": -427
+        }
+      ],
+      "device_policy": "fixed_2500",
+      "baseline_attempt_mismatches": []
+    },
+    {
+      "session": "session_29",
+      "date": "2026-12-01",
+      "participant": "P01",
+      "review": "pending",
+      "attempts": 3,
+      "exposure_ms": 599809,
+      "ordinary_ms": 558421,
+      "policies": {
+        "device": {
+          "hit_attempts": [
+            3
+          ],
+          "ordinary_episodes": 0,
+          "proximity_ms": 22716.679
+        },
+        "fixed_2500": {
+          "hit_attempts": [
+            3
+          ],
+          "ordinary_episodes": 0,
+          "proximity_ms": 22679.82
+        },
+        "fixed_3000": {
+          "hit_attempts": [
+            1,
+            3
+          ],
+          "ordinary_episodes": 0,
+          "proximity_ms": 26537.79
+        },
+        "renew_2500": {
+          "hit_attempts": [
+            1,
+            3
+          ],
+          "ordinary_episodes": 0,
+          "proximity_ms": 27468.788
+        },
+        "renew_2500_cap_4000": {
+          "hit_attempts": [
+            1,
+            3
+          ],
+          "ordinary_episodes": 0,
+          "proximity_ms": 26793.373
+        }
+      },
+      "fixed_3000_misses": [
+        {
+          "attempt": 2,
+          "motion_callbacks_in_attempt": 2,
+          "reason": "no_reference_near"
+        }
+      ],
+      "device_policy": "fixed_2500",
+      "baseline_attempt_mismatches": []
+    }
+  ]
+}

@@ -1,0 +1,61 @@
+{
+  "device": "Nexus 6",
+  "os": "Android 7.1.1 / API 25",
+  "apk_sha256": "f15ca216473f9ea5adce1376436a2e522ee85948b9e0e2d8dbdc8e5813e90ff5",
+  "conditions": "Wireless ADB, USB power, stationary phone, five seconds per mode, microphone disabled for these two service tests.",
+  "locked_idle": {
+    "proximity": {
+      "session": "session_08",
+      "markers": [
+        "start_dry",
+        "tilt_on",
+        "pickup_on",
+        "prox_on",
+        "armed",
+        "far",
+        "prox_off",
+        "stop"
+      ],
+      "keyguard_locked": true,
+      "interactive": false,
+      "stop_confirmed": true
+    },
+    "motion_first": {
+      "session": "session_25",
+      "markers": [
+        "start_dry",
+        "tilt_on",
+        "pickup_on",
+        "armed",
+        "stop"
+      ],
+      "keyguard_locked": true,
+      "interactive": false,
+      "stop_confirmed": true
+    }
+  },
+  "fixture_regression": {
+    "model": "vosk-model-small-en-us-0.15",
+    "clip_ms": 3500,
+    "sdk": 25,
+    "build": "N6F27M",
+    "baseline_pss_kib": 4045,
+    "model_load_ms": 2982,
+    "loaded_pss_kib": 108077,
+    "trials": [
+      {
+        "text": "one zero zero zero one",
+        "speech_confirmed_ms": 1000,
+        "closed_at_audio_ms": 3940,
+        "stop": "END",
+        "after_close_ms": 2493
+      }
+    ],
+    "process_peak_rss_kib": 162164
+  },
+  "pending": [
+    "Physical wake, gesture latency and first words while locked",
+    "Resting pocket and look-at-screen false opens",
+    "Unplugged matched energy measurement"
+  ]
+}

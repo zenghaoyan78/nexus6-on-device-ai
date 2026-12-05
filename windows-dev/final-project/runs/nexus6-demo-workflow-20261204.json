@@ -1,0 +1,48 @@
+{
+  "date_local": "2026-12-04",
+  "release": "dual-screen USB demo on API 25",
+  "apk_sha256": "3c0c6fe6ce3a397235b1b6989f890c6918aba289ed3abce8837b16b21f941369",
+  "package_sha256": "8a4d469fa4f5987ddc84d0cb11fe31327febe1c53b5ccd783e204bf742d0b537",
+  "signature_matches_fixed3s_release": true,
+  "fixed_motion_window_ms": 3000,
+  "stable_far_ms": 350,
+  "cancel_grace_after_capture_close_ms": 1600,
+  "verification": {
+    "java_to_python": {
+      "command": "python3 final-project/benchmarks/check_demo_turn.py",
+      "host": "macOS",
+      "production_components": ["DemoTurn", "DemoFlip", "desktop event parser", "SQLite store", "template draft", "receipt verification"],
+      "simulated_boundaries": ["Android system", "speech callbacks", "USB", "notification delivery"],
+      "turns": 6,
+      "events": 14,
+      "drafts": {"email": 1, "calendar": 1, "cancelled_or_failed": 0},
+      "broadcasts_over_two_passes": 2,
+      "tested_flip_start_after_first_far_ms": 1200,
+      "tested_grace_boundary_ms": [1599, 1600]
+    },
+    "desktop_and_models": {
+      "command": "python3 -m unittest discover -s final-project/demo",
+      "tests_passed_python_3_9": 10,
+      "real_model_calls_in_release_validation": 0,
+      "default": "local template",
+      "optional_model": "OpenAI-compatible endpoint with simulated HTTP response and failure tests"
+    },
+    "packaged_http_replay": {"events": 8, "completed_turns": 2, "cancelled_turns": 1, "simulated_draft_receipts": 2},
+    "replayed_existing_handset_accelerometer": {
+      "command": "python3 final-project/scripts/replay_demo_flip.py .runtime/nexus6/imports/Nexus6-recovery.tar",
+      "previously_detected_raise_segments": 14,
+      "samples": 2086,
+      "candidate_flips": 0,
+      "intentional_flip_labels": 0
+    }
+  },
+  "handset_acceptance": {
+    "status": "pending physical Windows/USB run",
+    "measured_live_latency_samples": 0,
+    "interval": "AudioRecord release on the handset to NotificationManager.notify returning on the same verified boot",
+    "gemini_proposed_pilot": {"normal_turns": 10, "intentional_flips": 10},
+    "observations": ["misses and false cancellations", "cancelled transcript content sent", "capture-to-notification median and P95", "next-turn readiness"],
+    "targets_not_measurements": {"successful_intentional_cancellations_min_pct": 90, "false_cancellations_max_pct": 5, "cancelled_text_bytes": 0, "median_ms_max": 6000, "p95_ms_max": 9000},
+    "limits": ["Notification API return does not measure visual display time", "Dashboard aggregates valid receipts on the host", "A ten-turn pilot cannot establish population error rates"]
+  }
+}

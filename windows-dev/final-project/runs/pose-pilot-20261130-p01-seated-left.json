@@ -1,0 +1,78 @@
+{
+  "protocol": "pose-pilot-v1",
+  "participant": "P01",
+  "context": {
+    "posture": "seated",
+    "participant_motion": "stationary",
+    "phone_hand": "left"
+  },
+  "context_source": "Assigned as seated still, left hand in preceding instructions. Participant confirmed completion of this round without separately restating the hand or posture.",
+  "trials": [
+    {
+      "session": "session_04",
+      "step": 1,
+      "task": "hand_face",
+      "y": 1,
+      "usable_six_axis_frames": 741,
+      "total_frames": 750,
+      "b_would_open_after_start_s": [
+        7.085
+      ]
+    },
+    {
+      "session": "session_09",
+      "step": 2,
+      "task": "hand_view",
+      "y": 0,
+      "usable_six_axis_frames": 742,
+      "total_frames": 750,
+      "b_would_open_after_start_s": []
+    },
+    {
+      "session": "session_11",
+      "step": 3,
+      "task": "pocket_view",
+      "y": 0,
+      "usable_six_axis_frames": 741,
+      "total_frames": 750,
+      "b_would_open_after_start_s": [
+        0.998
+      ]
+    },
+    {
+      "session": "session_02",
+      "step": 4,
+      "task": "pocket_face",
+      "y": 1,
+      "usable_six_axis_frames": 741,
+      "total_frames": 750,
+      "b_would_open_after_start_s": [
+        0.99
+      ]
+    },
+    {
+      "session": "session_20",
+      "step": 5,
+      "task": "hand_pocket",
+      "y": 0,
+      "usable_six_axis_frames": 741,
+      "total_frames": 750,
+      "b_would_open_after_start_s": [
+        7.341,
+        8.191
+      ]
+    },
+    {
+      "session": "session_24",
+      "step": 6,
+      "task": "hand_face",
+      "y": 1,
+      "usable_six_axis_frames": 741,
+      "total_frames": 750,
+      "b_would_open_after_start_s": [
+        7.054
+      ]
+    }
+  ],
+  "interpretation": "The intent label applies to the trial. Rule-B gates below are microphone-free prospective decisions during the full 15 seconds, including setup. The intended gesture onset and endpoint were not independently timestamped. Duplicate dry gates do not imply that a live voice session would open twice. Only reviewed, confirmed trials are included."
+}

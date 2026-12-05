@@ -1,0 +1,287 @@
+{
+  "session": "session_21",
+  "participant": "P01",
+  "role": "evaluation",
+  "review": "confirmed_segments",
+  "context": "Participant reports little walking and occasional misses when raising on the right. The app did not label hand or cheek side per attempt.",
+  "rows": 59729,
+  "ordinary_exposure_s": 483.073,
+  "ordinary_gate_s": [
+    366.874
+  ],
+  "attempts": [
+    {
+      "index": 1,
+      "window_start_s": 5.592,
+      "near_offsets_from_cue_s": [
+        3.37,
+        6.295
+      ],
+      "first_near_screen_interactive": false,
+      "first_near_ref_callback_offset_s": 3.5,
+      "previous_motion_delivery_offset_s": 2.915,
+      "preceding_registration_change": [
+        "prox_on",
+        0.949
+      ],
+      "next_registration_change": [
+        "prox_off",
+        3.449
+      ],
+      "median_phone_x_acceleration_200ms_before_first_near": -2.864,
+      "first_near_detected": false,
+      "detected": true,
+      "near_to_rule_ms": 131.531,
+      "cue_to_rule_s": 6.426,
+      "interactive_at_gate": false
+    },
+    {
+      "index": 2,
+      "window_start_s": 21.318,
+      "near_offsets_from_cue_s": [
+        2.267
+      ],
+      "first_near_screen_interactive": false,
+      "first_near_ref_callback_offset_s": 2.391,
+      "previous_motion_delivery_offset_s": 1.685,
+      "preceding_registration_change": [
+        "prox_on",
+        1.687
+      ],
+      "next_registration_change": [
+        "prox_off",
+        2.401
+      ],
+      "median_phone_x_acceleration_200ms_before_first_near": 5.223,
+      "first_near_detected": true,
+      "detected": true,
+      "near_to_rule_ms": 127.078,
+      "cue_to_rule_s": 2.394,
+      "interactive_at_gate": false
+    },
+    {
+      "index": 3,
+      "window_start_s": 34.562,
+      "near_offsets_from_cue_s": [
+        2.061
+      ],
+      "first_near_screen_interactive": false,
+      "first_near_ref_callback_offset_s": 2.185,
+      "previous_motion_delivery_offset_s": 0.557,
+      "preceding_registration_change": [
+        "prox_off",
+        1.09
+      ],
+      "next_registration_change": [
+        "prox_on",
+        2.526
+      ],
+      "median_phone_x_acceleration_200ms_before_first_near": -4.992,
+      "first_near_detected": false,
+      "detected": false
+    },
+    {
+      "index": 4,
+      "window_start_s": 48.761,
+      "near_offsets_from_cue_s": [
+        1.631
+      ],
+      "first_near_screen_interactive": false,
+      "first_near_ref_callback_offset_s": 1.754,
+      "previous_motion_delivery_offset_s": 0.369,
+      "preceding_registration_change": [
+        "prox_on",
+        0.371
+      ],
+      "next_registration_change": [
+        "prox_off",
+        1.773
+      ],
+      "median_phone_x_acceleration_200ms_before_first_near": -5.414,
+      "first_near_detected": true,
+      "detected": true,
+      "near_to_rule_ms": 128.136,
+      "cue_to_rule_s": 1.759,
+      "interactive_at_gate": false
+    },
+    {
+      "index": 5,
+      "window_start_s": 314.248,
+      "near_offsets_from_cue_s": [
+        2.165
+      ],
+      "first_near_screen_interactive": false,
+      "first_near_ref_callback_offset_s": 2.273,
+      "previous_motion_delivery_offset_s": 0.287,
+      "preceding_registration_change": [
+        "prox_on",
+        0.289
+      ],
+      "next_registration_change": [
+        "prox_off",
+        2.285
+      ],
+      "median_phone_x_acceleration_200ms_before_first_near": 6.541,
+      "first_near_detected": true,
+      "detected": true,
+      "near_to_rule_ms": 109.875,
+      "cue_to_rule_s": 2.275,
+      "interactive_at_gate": false
+    },
+    {
+      "index": 6,
+      "window_start_s": 327.5,
+      "near_offsets_from_cue_s": [
+        2.316
+      ],
+      "first_near_screen_interactive": false,
+      "first_near_ref_callback_offset_s": 2.423,
+      "previous_motion_delivery_offset_s": 1.518,
+      "preceding_registration_change": [
+        "prox_off",
+        2.049
+      ],
+      "next_registration_change": [
+        "prox_on",
+        3.485
+      ],
+      "median_phone_x_acceleration_200ms_before_first_near": -5.14,
+      "first_near_detected": false,
+      "detected": false
+    },
+    {
+      "index": 7,
+      "window_start_s": 340.786,
+      "near_offsets_from_cue_s": [
+        1.702
+      ],
+      "first_near_screen_interactive": false,
+      "first_near_ref_callback_offset_s": 1.807,
+      "previous_motion_delivery_offset_s": 1.148,
+      "preceding_registration_change": [
+        "prox_on",
+        1.15
+      ],
+      "next_registration_change": [
+        "prox_off",
+        1.817
+      ],
+      "median_phone_x_acceleration_200ms_before_first_near": 2.0,
+      "first_near_detected": true,
+      "detected": true,
+      "near_to_rule_ms": 106.347,
+      "cue_to_rule_s": 1.808,
+      "interactive_at_gate": false
+    },
+    {
+      "index": 8,
+      "window_start_s": 353.759,
+      "near_offsets_from_cue_s": [
+        3.367
+      ],
+      "first_near_screen_interactive": false,
+      "first_near_ref_callback_offset_s": 3.489,
+      "previous_motion_delivery_offset_s": 3.289,
+      "preceding_registration_change": [
+        "prox_on",
+        1.325
+      ],
+      "next_registration_change": [
+        "prox_off",
+        3.5
+      ],
+      "median_phone_x_acceleration_200ms_before_first_near": -7.118,
+      "first_near_detected": true,
+      "detected": true,
+      "near_to_rule_ms": 123.827,
+      "cue_to_rule_s": 3.491,
+      "interactive_at_gate": false
+    }
+  ],
+  "latency": {
+    "near_to_rule_ms": {
+      "min": 106.347,
+      "median": 125.452,
+      "max": 131.531
+    },
+    "near_to_app_callback_ms": {
+      "min": 105.619,
+      "median": 124.104,
+      "max": 130.541
+    },
+    "app_callback_to_rule_ms": {
+      "min": 0.728,
+      "median": 1.138,
+      "max": 2.979
+    },
+    "near_to_haptic_call_return_logged_ms": {
+      "min": 113.504,
+      "median": 132.657,
+      "max": 139.553
+    },
+    "cue_to_haptic_call_return_logged_s": {
+      "min": 1.769,
+      "median": 2.341,
+      "max": 6.434
+    },
+    "note": "The haptic marker is logged after Vibrator.vibrate() returns. No microphone or physical vibration onset was measured."
+  },
+  "previously_specified_replay": {
+    "method_reference": "pose-outing-20261130-p01.json (same 2.5 s deadline renewal, no retuning)",
+    "current": {
+      "contact_times_s": [
+        11.887,
+        23.585,
+        50.392,
+        59.165,
+        316.413,
+        325.186,
+        339.563,
+        342.488,
+        357.126,
+        366.817
+      ],
+      "ordinary_gate_count": 1,
+      "detected_attempts": [
+        1,
+        2,
+        4,
+        5,
+        7,
+        8
+      ],
+      "proximity_on_s": 59.341
+    },
+    "extend": {
+      "contact_times_s": [
+        8.962,
+        11.887,
+        23.585,
+        36.623,
+        50.392,
+        59.165,
+        316.413,
+        325.186,
+        329.816,
+        339.563,
+        342.488,
+        357.126,
+        366.817
+      ],
+      "ordinary_gate_count": 1,
+      "detected_attempts": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ],
+      "proximity_on_s": 74.714
+    },
+    "measured_on_s": 59.45
+  },
+  "interpretation": "Independent same-participant evaluation. Motion callbacks preceded the missed contacts. For attempts 3 and 6 proximity was unregistered at the transition and registered again after the phone was already near. Attempt 1 first transitioned before expiry but the reference callback arrived after expiry; the next transition triggered. The x-axis summary is exploratory and does not identify a hand or face side."
+}

@@ -1,0 +1,218 @@
+{
+  "date": "2026-11-30",
+  "device": "Nexus 6 (shamu)",
+  "build": "N6F27M",
+  "android": "7.1.1",
+  "sdk": 25,
+  "abi": "armeabi-v7a",
+  "transport": "wireless ADB",
+  "power_condition": "AC charging; low battery",
+  "sensor_trials": [
+    {
+      "outcome": "complete",
+      "label": "unlabelled",
+      "session": "session_14",
+      "start_boottime_ns": 1822666648091,
+      "end_boottime_ns": 1837758369490,
+      "started_interactive": true,
+      "ended_interactive": true,
+      "callback_while_noninteractive": false,
+      "registrations": [
+        {
+          "type": 1,
+          "requested_wake": false,
+          "name": "Invensense Accelerometer",
+          "fifo_max": 10000,
+          "reported_mA": 0.30000001192092896,
+          "registered": true
+        },
+        {
+          "type": 4,
+          "requested_wake": false,
+          "name": "Invensense Gyroscope",
+          "fifo_max": 1500,
+          "reported_mA": 1.5,
+          "registered": true
+        },
+        {
+          "type": 5,
+          "requested_wake": false,
+          "name": "Invensense Light",
+          "fifo_max": 0,
+          "reported_mA": 0.17499999701976776,
+          "registered": true
+        },
+        {
+          "type": 8,
+          "requested_wake": true,
+          "name": "Invensense Proximity",
+          "fifo_max": 0,
+          "reported_mA": 12.675000190734863,
+          "registered": true
+        },
+        {
+          "type": 22,
+          "requested_wake": true,
+          "name": "Invensense Tilt",
+          "fifo_max": 0,
+          "reported_mA": 0.30000001192092896,
+          "registered": true
+        },
+        {
+          "type": 17,
+          "requested_wake": true,
+          "name": "Invensense Significant Motion Detector",
+          "fifo_max": 0,
+          "reported_mA": 0.30000001192092896,
+          "registered": true
+        },
+        {
+          "type": 25,
+          "requested_wake": true,
+          "name": "Device Position Classifier",
+          "fifo_max": 0,
+          "reported_mA": 0,
+          "registered": true
+        }
+      ],
+      "event_counts": {
+        "1": 746,
+        "4": 739,
+        "5": 2,
+        "8": 1
+      },
+      "observed_hz": {
+        "1": 49.648,
+        "4": 49.648
+      }
+    },
+    {
+      "outcome": "complete",
+      "label": "wake_only",
+      "session": "session_16",
+      "start_boottime_ns": 1851889215794,
+      "end_boottime_ns": 1866924816406,
+      "started_interactive": true,
+      "ended_interactive": false,
+      "callback_while_noninteractive": false,
+      "registrations": [
+        {
+          "type": 8,
+          "requested_wake": true,
+          "name": "Invensense Proximity",
+          "fifo_max": 0,
+          "reported_mA": 12.675000190734863,
+          "registered": true
+        },
+        {
+          "type": 22,
+          "requested_wake": true,
+          "name": "Invensense Tilt",
+          "fifo_max": 0,
+          "reported_mA": 0.30000001192092896,
+          "registered": true
+        },
+        {
+          "type": 17,
+          "requested_wake": true,
+          "name": "Invensense Significant Motion Detector",
+          "fifo_max": 0,
+          "reported_mA": 0.30000001192092896,
+          "registered": true
+        },
+        {
+          "type": 25,
+          "requested_wake": true,
+          "name": "Device Position Classifier",
+          "fifo_max": 0,
+          "reported_mA": 0,
+          "registered": true
+        }
+      ],
+      "event_counts": {
+        "8": 1
+      },
+      "observed_hz": {}
+    }
+  ],
+  "screen_state_during_wake_only": [
+    "mWakefulness=Dozing",
+    "Display Power: state=OFF"
+  ],
+  "speech": {
+    "runtime": "vosk-android 0.3.75, JNA 5.18.1",
+    "fixture": "First 3.5 s of upstream vosk-api python/example/test.wav; 16 kHz mono signed PCM16, 20 ms chunks",
+    "fixture_pcm_sha256": "b2d77119deef0e1311cfa16ee4f2acd94433b9894978c59ae3913828773f98aa",
+    "model_zip_sha256": "30f26242c4eb449f948e42cb302dd7a686cb29a3423a8367f99ff41780942498",
+    "installed_apk_sha256": "40919adfed89efb030fc459f1d81b3989e01edeb1358f888cd7b6d3fb5612158",
+    "protocol": "Two instrumented processes, each loads model once and constructs one recognizer per decode. PCM replay at maximum speed. Model load excludes asset extraction. OS file cache uncontrolled. Total decode time includes recognizer construction, final result and close. Process peak RSS via /proc/self/status VmHWM; instantaneous PSS via Debug.getPss().",
+    "processes": [
+      {
+        "model": "vosk-model-small-en-us-0.15",
+        "clip_ms": 3500,
+        "sdk": 25,
+        "build": "N6F27M",
+        "baseline_pss_kib": 3716,
+        "model_load_ms": 2977,
+        "loaded_pss_kib": 105485,
+        "trials": [
+          {
+            "recognizer_init_ms": 470,
+            "decode_total_ms": 5372,
+            "rtf": 1.534857142857143,
+            "text": "one zero zero zero one",
+            "pss_after_kib": 121673
+          },
+          {
+            "recognizer_init_ms": 485,
+            "decode_total_ms": 5255,
+            "rtf": 1.5014285714285713,
+            "text": "one zero zero zero one",
+            "pss_after_kib": 121125
+          },
+          {
+            "recognizer_init_ms": 458,
+            "decode_total_ms": 5250,
+            "rtf": 1.5,
+            "text": "one zero zero zero one",
+            "pss_after_kib": 119206
+          }
+        ],
+        "process_peak_rss_kib": 159652
+      },
+      {
+        "model": "vosk-model-small-en-us-0.15",
+        "clip_ms": 3500,
+        "sdk": 25,
+        "build": "N6F27M",
+        "baseline_pss_kib": 3887,
+        "model_load_ms": 3110,
+        "loaded_pss_kib": 108194,
+        "trials": [
+          {
+            "recognizer_init_ms": 476,
+            "decode_total_ms": 5402,
+            "rtf": 1.5434285714285714,
+            "text": "one zero zero zero one",
+            "pss_after_kib": 121277
+          },
+          {
+            "recognizer_init_ms": 471,
+            "decode_total_ms": 5218,
+            "rtf": 1.4908571428571429,
+            "text": "one zero zero zero one",
+            "pss_after_kib": 121485
+          },
+          {
+            "recognizer_init_ms": 458,
+            "decode_total_ms": 5119,
+            "rtf": 1.4625714285714286,
+            "text": "one zero zero zero one",
+            "pss_after_kib": 120353
+          }
+        ],
+        "process_peak_rss_kib": 160868
+      }
+    ]
+  }
+}
