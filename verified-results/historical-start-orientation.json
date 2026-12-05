@@ -1,0 +1,44 @@
+{
+  "archive_sha256": null,
+  "matches_historical_archive": true,
+  "reviewed_sessions": 7,
+  "marked_attempts": 22,
+  "baseline_marked_hits": 17,
+  "retained_marked_hits": 17,
+  "rejected_marked_hits": 0,
+  "ordinary_minutes": 64.329,
+  "baseline_ordinary_episodes": 7,
+  "retained_baseline_ordinary_episodes": 7,
+  "rejected_baseline_ordinary_episodes": 0,
+  "shadow_reclustered_ordinary_episodes": 7,
+  "rule_comparison": {
+    "fixed_3000": {
+      "marked_hits": 17,
+      "ordinary_episodes": 7
+    },
+    "stable_down_350ms": {
+      "marked_hits": 17,
+      "ordinary_episodes": 7
+    },
+    "endpoint_down": {
+      "marked_hits": 17,
+      "ordinary_episodes": 7
+    }
+  },
+  "orientation_by_baseline_gate": {
+    "marked": {
+      "endpoint_not_down": 19,
+      "invalid_gravity": 2
+    },
+    "ordinary": {
+      "no_causal_sample": 1,
+      "invalid_gravity": 6,
+      "endpoint_not_down": 1
+    },
+    "excluded": {
+      "endpoint_not_down": 7,
+      "invalid_gravity": 2,
+      "no_causal_sample": 1
+    }
+  }
+}

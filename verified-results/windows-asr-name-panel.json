@@ -1,0 +1,625 @@
+{
+  "voices": [
+    "Zira",
+    "David",
+    "Mark"
+  ],
+  "names": [
+    "Alex",
+    "Sam",
+    "Morgan",
+    "Jordan",
+    "Taylor"
+  ],
+  "clips": 15,
+  "measurement": "Windows x64; 15 distinct mono 16 kHz PCM16 synthetic phrases; new worker per model; one decode per identical PCM per model; decode includes recognizer initialization and finalization, excludes model loading. Total process peak working set is not private Android memory.",
+  "window": "Offline Windows SAPI, default speaking rates. Five names; one fixed phrase and time. No person, microphone, gesture/VAD, noise, phone, or notification measurements.",
+  "time_phrase": "ten minutes late",
+  "zira_alex_reuses_baseline": true,
+  "models": [
+    {
+      "model": "vosk-model-small-en-us-0.15",
+      "model_zip_sha256": "30f26242c4eb449f948e42cb302dd7a686cb29a3423a8367f99ff41780942498",
+      "clips": 15,
+      "name_hits": 15,
+      "time_hits": 15,
+      "exact_utterances": 15,
+      "word_errors": 0,
+      "reference_words": 135,
+      "corpus_wer": 0.0,
+      "median_decode_ms": 623.5,
+      "median_rtf": 0.203,
+      "peak_working_set_mib": 169.8,
+      "load_ms": 237.2,
+      "rows": [
+        {
+          "voice": "Zira",
+          "name": "Alex",
+          "wav": "Zira-Alex.wav",
+          "pcm_sha256": "17fa97faa49b7383c6e8bba01309e46804d5cd64844cc2dc0627328571789dec",
+          "seconds": 3.195,
+          "text": "email alex that i will be ten minutes late",
+          "recognizer_init_ms": 99.2,
+          "decode_ms": 720.0,
+          "process_cpu_ms": 718.8,
+          "rtf": 0.2254,
+          "word_errors": 0,
+          "reference_words": 9,
+          "wer": 0.0,
+          "slot_hits": {
+            "name": true,
+            "time": true
+          }
+        },
+        {
+          "voice": "David",
+          "name": "Alex",
+          "wav": "David-Alex.wav",
+          "pcm_sha256": "5de0795d9d7639b12cc4d55c84be909d4f71965fd67673965beda28395c9c26a",
+          "seconds": 3.11,
+          "text": "email alex that i will be ten minutes late",
+          "recognizer_init_ms": 109.8,
+          "decode_ms": 643.7,
+          "process_cpu_ms": 640.6,
+          "rtf": 0.207,
+          "word_errors": 0,
+          "reference_words": 9,
+          "wer": 0.0,
+          "slot_hits": {
+            "name": true,
+            "time": true
+          }
+        },
+        {
+          "voice": "Mark",
+          "name": "Alex",
+          "wav": "Mark-Alex.wav",
+          "pcm_sha256": "cc29434d757f64a2b7950d829673e985945fe416bb6880d3d86ef7ae11550755",
+          "seconds": 2.99,
+          "text": "email alex that i will be ten minutes late",
+          "recognizer_init_ms": 94.0,
+          "decode_ms": 588.3,
+          "process_cpu_ms": 578.1,
+          "rtf": 0.1967,
+          "word_errors": 0,
+          "reference_words": 9,
+          "wer": 0.0,
+          "slot_hits": {
+            "name": true,
+            "time": true
+          }
+        },
+        {
+          "voice": "Zira",
+          "name": "Sam",
+          "wav": "Zira-Sam.wav",
+          "pcm_sha256": "a2a6b320ac073e2fbdc60915e840fe9c91a8f9978ea59cad8f22ffec68fecfc6",
+          "seconds": 3.15,
+          "text": "email sam that i will be ten minutes late",
+          "recognizer_init_ms": 93.7,
+          "decode_ms": 640.8,
+          "process_cpu_ms": 625.0,
+          "rtf": 0.2034,
+          "word_errors": 0,
+          "reference_words": 9,
+          "wer": 0.0,
+          "slot_hits": {
+            "name": true,
+            "time": true
+          }
+        },
+        {
+          "voice": "David",
+          "name": "Sam",
+          "wav": "David-Sam.wav",
+          "pcm_sha256": "0b4c9d8fba4fb3b323df5c103f9a07dd8e59666cda299222aba43b7f973848d7",
+          "seconds": 3.085,
+          "text": "email sam that i will be ten minutes late",
+          "recognizer_init_ms": 93.4,
+          "decode_ms": 585.1,
+          "process_cpu_ms": 578.1,
+          "rtf": 0.1897,
+          "word_errors": 0,
+          "reference_words": 9,
+          "wer": 0.0,
+          "slot_hits": {
+            "name": true,
+            "time": true
+          }
+        },
+        {
+          "voice": "Mark",
+          "name": "Sam",
+          "wav": "Mark-Sam.wav",
+          "pcm_sha256": "b38ed6be377b90dfa067862670fa678bb5110d65cd9e860e54f55dea72186ff7",
+          "seconds": 2.89,
+          "text": "email sam that i will be ten minutes late",
+          "recognizer_init_ms": 93.1,
+          "decode_ms": 613.0,
+          "process_cpu_ms": 625.0,
+          "rtf": 0.2121,
+          "word_errors": 0,
+          "reference_words": 9,
+          "wer": 0.0,
+          "slot_hits": {
+            "name": true,
+            "time": true
+          }
+        },
+        {
+          "voice": "Zira",
+          "name": "Morgan",
+          "wav": "Zira-Morgan.wav",
+          "pcm_sha256": "868eea740cd413b6c4099a249c05f4a0f416bf242a3678bcca6f125edbae2bca",
+          "seconds": 3.14,
+          "text": "email morgan that i will be ten minutes late",
+          "recognizer_init_ms": 93.2,
+          "decode_ms": 625.2,
+          "process_cpu_ms": 609.4,
+          "rtf": 0.1991,
+          "word_errors": 0,
+          "reference_words": 9,
+          "wer": 0.0,
+          "slot_hits": {
+            "name": true,
+            "time": true
+          }
+        },
+        {
+          "voice": "David",
+          "name": "Morgan",
+          "wav": "David-Morgan.wav",
+          "pcm_sha256": "2670a9bc60a27f9433e44132f164dd888075a12fcb00419e1e0b04d9358667de",
+          "seconds": 3.15,
+          "text": "email morgan that i will be ten minutes late",
+          "recognizer_init_ms": 93.2,
+          "decode_ms": 609.3,
+          "process_cpu_ms": 609.4,
+          "rtf": 0.1934,
+          "word_errors": 0,
+          "reference_words": 9,
+          "wer": 0.0,
+          "slot_hits": {
+            "name": true,
+            "time": true
+          }
+        },
+        {
+          "voice": "Mark",
+          "name": "Morgan",
+          "wav": "Mark-Morgan.wav",
+          "pcm_sha256": "9138562466b6d3235f5d13d709a27248a1fcdbc547748f00239da2edbde10560",
+          "seconds": 2.98,
+          "text": "email morgan that i will be ten minutes late",
+          "recognizer_init_ms": 93.2,
+          "decode_ms": 587.2,
+          "process_cpu_ms": 562.5,
+          "rtf": 0.1971,
+          "word_errors": 0,
+          "reference_words": 9,
+          "wer": 0.0,
+          "slot_hits": {
+            "name": true,
+            "time": true
+          }
+        },
+        {
+          "voice": "Zira",
+          "name": "Jordan",
+          "wav": "Zira-Jordan.wav",
+          "pcm_sha256": "f3c14b6d7ab86f39c29a1c453de62006527c58e63b32a8c99a74c2f02db89583",
+          "seconds": 3.145,
+          "text": "email jordan that i will be ten minutes late",
+          "recognizer_init_ms": 92.4,
+          "decode_ms": 638.5,
+          "process_cpu_ms": 640.6,
+          "rtf": 0.203,
+          "word_errors": 0,
+          "reference_words": 9,
+          "wer": 0.0,
+          "slot_hits": {
+            "name": true,
+            "time": true
+          }
+        },
+        {
+          "voice": "David",
+          "name": "Jordan",
+          "wav": "David-Jordan.wav",
+          "pcm_sha256": "965649f3912f962cf7dc3474e336d8ea820ba7e71eee4f3751bc85c6d3f5bd6c",
+          "seconds": 3.135,
+          "text": "email jordan that i will be ten minutes late",
+          "recognizer_init_ms": 93.0,
+          "decode_ms": 614.0,
+          "process_cpu_ms": 625.0,
+          "rtf": 0.1959,
+          "word_errors": 0,
+          "reference_words": 9,
+          "wer": 0.0,
+          "slot_hits": {
+            "name": true,
+            "time": true
+          }
+        },
+        {
+          "voice": "Mark",
+          "name": "Jordan",
+          "wav": "Mark-Jordan.wav",
+          "pcm_sha256": "85e64c15e7ee6f0561c69a1073b83e74793d086068af49cf475449e5ebae67c6",
+          "seconds": 2.975,
+          "text": "email jordan that i will be ten minutes late",
+          "recognizer_init_ms": 93.1,
+          "decode_ms": 623.5,
+          "process_cpu_ms": 593.8,
+          "rtf": 0.2096,
+          "word_errors": 0,
+          "reference_words": 9,
+          "wer": 0.0,
+          "slot_hits": {
+            "name": true,
+            "time": true
+          }
+        },
+        {
+          "voice": "Zira",
+          "name": "Taylor",
+          "wav": "Zira-Taylor.wav",
+          "pcm_sha256": "dfbceab7f4b67f8bd93b0dbb4ef3432bc3d2d496a2f4712a07c80df3c6a38008",
+          "seconds": 3.175,
+          "text": "email taylor that i will be ten minutes late",
+          "recognizer_init_ms": 93.0,
+          "decode_ms": 648.9,
+          "process_cpu_ms": 656.2,
+          "rtf": 0.2044,
+          "word_errors": 0,
+          "reference_words": 9,
+          "wer": 0.0,
+          "slot_hits": {
+            "name": true,
+            "time": true
+          }
+        },
+        {
+          "voice": "David",
+          "name": "Taylor",
+          "wav": "David-Taylor.wav",
+          "pcm_sha256": "1fe1caab793767cea3fe6a26aae15f5705eca0bf915e3c95aee70c3a65d6a3a2",
+          "seconds": 3.135,
+          "text": "email taylor that i will be ten minutes late",
+          "recognizer_init_ms": 93.4,
+          "decode_ms": 632.9,
+          "process_cpu_ms": 625.0,
+          "rtf": 0.2019,
+          "word_errors": 0,
+          "reference_words": 9,
+          "wer": 0.0,
+          "slot_hits": {
+            "name": true,
+            "time": true
+          }
+        },
+        {
+          "voice": "Mark",
+          "name": "Taylor",
+          "wav": "Mark-Taylor.wav",
+          "pcm_sha256": "e5f3068ea5033efdeb3e584bdbe6013231419fef09509e3ff57f8d0c9f4386d7",
+          "seconds": 2.955,
+          "text": "email taylor that i will be ten minutes late",
+          "recognizer_init_ms": 93.1,
+          "decode_ms": 606.1,
+          "process_cpu_ms": 593.8,
+          "rtf": 0.2051,
+          "word_errors": 0,
+          "reference_words": 9,
+          "wer": 0.0,
+          "slot_hits": {
+            "name": true,
+            "time": true
+          }
+        }
+      ]
+    },
+    {
+      "model": "vosk-model-en-us-0.22-lgraph",
+      "model_zip_sha256": "d9838b4aaa82a75c4a17f5aca300eaca129aaab2a7cbf951bafbb500eb9c4334",
+      "clips": 15,
+      "name_hits": 15,
+      "time_hits": 14,
+      "exact_utterances": 14,
+      "word_errors": 1,
+      "reference_words": 135,
+      "corpus_wer": 0.007407407407407408,
+      "median_decode_ms": 3185.9,
+      "median_rtf": 1.0295,
+      "peak_working_set_mib": 412.4,
+      "load_ms": 581.1,
+      "rows": [
+        {
+          "voice": "Zira",
+          "name": "Alex",
+          "wav": "Zira-Alex.wav",
+          "pcm_sha256": "17fa97faa49b7383c6e8bba01309e46804d5cd64844cc2dc0627328571789dec",
+          "seconds": 3.195,
+          "text": "email alex that i will be ten minutes late",
+          "recognizer_init_ms": 172.4,
+          "decode_ms": 3333.8,
+          "process_cpu_ms": 3265.6,
+          "rtf": 1.0434,
+          "word_errors": 0,
+          "reference_words": 9,
+          "wer": 0.0,
+          "slot_hits": {
+            "name": true,
+            "time": true
+          }
+        },
+        {
+          "voice": "David",
+          "name": "Alex",
+          "wav": "David-Alex.wav",
+          "pcm_sha256": "5de0795d9d7639b12cc4d55c84be909d4f71965fd67673965beda28395c9c26a",
+          "seconds": 3.11,
+          "text": "email alex that i will be ten minutes late",
+          "recognizer_init_ms": 172.5,
+          "decode_ms": 3291.6,
+          "process_cpu_ms": 3218.8,
+          "rtf": 1.0584,
+          "word_errors": 0,
+          "reference_words": 9,
+          "wer": 0.0,
+          "slot_hits": {
+            "name": true,
+            "time": true
+          }
+        },
+        {
+          "voice": "Mark",
+          "name": "Alex",
+          "wav": "Mark-Alex.wav",
+          "pcm_sha256": "cc29434d757f64a2b7950d829673e985945fe416bb6880d3d86ef7ae11550755",
+          "seconds": 2.99,
+          "text": "email alex that i will be ten minutes late",
+          "recognizer_init_ms": 172.6,
+          "decode_ms": 3052.6,
+          "process_cpu_ms": 2984.4,
+          "rtf": 1.0209,
+          "word_errors": 0,
+          "reference_words": 9,
+          "wer": 0.0,
+          "slot_hits": {
+            "name": true,
+            "time": true
+          }
+        },
+        {
+          "voice": "Zira",
+          "name": "Sam",
+          "wav": "Zira-Sam.wav",
+          "pcm_sha256": "a2a6b320ac073e2fbdc60915e840fe9c91a8f9978ea59cad8f22ffec68fecfc6",
+          "seconds": 3.15,
+          "text": "email sam that i will be ten minutes late",
+          "recognizer_init_ms": 169.9,
+          "decode_ms": 3448.7,
+          "process_cpu_ms": 3437.5,
+          "rtf": 1.0948,
+          "word_errors": 0,
+          "reference_words": 9,
+          "wer": 0.0,
+          "slot_hits": {
+            "name": true,
+            "time": true
+          }
+        },
+        {
+          "voice": "David",
+          "name": "Sam",
+          "wav": "David-Sam.wav",
+          "pcm_sha256": "0b4c9d8fba4fb3b323df5c103f9a07dd8e59666cda299222aba43b7f973848d7",
+          "seconds": 3.085,
+          "text": "email sam that i will be ten minutes late",
+          "recognizer_init_ms": 172.4,
+          "decode_ms": 3112.2,
+          "process_cpu_ms": 3046.9,
+          "rtf": 1.0088,
+          "word_errors": 0,
+          "reference_words": 9,
+          "wer": 0.0,
+          "slot_hits": {
+            "name": true,
+            "time": true
+          }
+        },
+        {
+          "voice": "Mark",
+          "name": "Sam",
+          "wav": "Mark-Sam.wav",
+          "pcm_sha256": "b38ed6be377b90dfa067862670fa678bb5110d65cd9e860e54f55dea72186ff7",
+          "seconds": 2.89,
+          "text": "email sam that i will be ten minutes league",
+          "recognizer_init_ms": 172.8,
+          "decode_ms": 3174.7,
+          "process_cpu_ms": 3062.5,
+          "rtf": 1.0985,
+          "word_errors": 1,
+          "reference_words": 9,
+          "wer": 0.1111111111111111,
+          "slot_hits": {
+            "name": true,
+            "time": false
+          }
+        },
+        {
+          "voice": "Zira",
+          "name": "Morgan",
+          "wav": "Zira-Morgan.wav",
+          "pcm_sha256": "868eea740cd413b6c4099a249c05f4a0f416bf242a3678bcca6f125edbae2bca",
+          "seconds": 3.14,
+          "text": "email morgan that i will be ten minutes late",
+          "recognizer_init_ms": 171.6,
+          "decode_ms": 3232.6,
+          "process_cpu_ms": 3171.9,
+          "rtf": 1.0295,
+          "word_errors": 0,
+          "reference_words": 9,
+          "wer": 0.0,
+          "slot_hits": {
+            "name": true,
+            "time": true
+          }
+        },
+        {
+          "voice": "David",
+          "name": "Morgan",
+          "wav": "David-Morgan.wav",
+          "pcm_sha256": "2670a9bc60a27f9433e44132f164dd888075a12fcb00419e1e0b04d9358667de",
+          "seconds": 3.15,
+          "text": "email morgan that i will be ten minutes late",
+          "recognizer_init_ms": 176.0,
+          "decode_ms": 3094.2,
+          "process_cpu_ms": 3015.6,
+          "rtf": 0.9823,
+          "word_errors": 0,
+          "reference_words": 9,
+          "wer": 0.0,
+          "slot_hits": {
+            "name": true,
+            "time": true
+          }
+        },
+        {
+          "voice": "Mark",
+          "name": "Morgan",
+          "wav": "Mark-Morgan.wav",
+          "pcm_sha256": "9138562466b6d3235f5d13d709a27248a1fcdbc547748f00239da2edbde10560",
+          "seconds": 2.98,
+          "text": "email morgan that i will be ten minutes late",
+          "recognizer_init_ms": 173.7,
+          "decode_ms": 3185.4,
+          "process_cpu_ms": 3109.4,
+          "rtf": 1.0689,
+          "word_errors": 0,
+          "reference_words": 9,
+          "wer": 0.0,
+          "slot_hits": {
+            "name": true,
+            "time": true
+          }
+        },
+        {
+          "voice": "Zira",
+          "name": "Jordan",
+          "wav": "Zira-Jordan.wav",
+          "pcm_sha256": "f3c14b6d7ab86f39c29a1c453de62006527c58e63b32a8c99a74c2f02db89583",
+          "seconds": 3.145,
+          "text": "email jordan that i will be ten minutes late",
+          "recognizer_init_ms": 172.9,
+          "decode_ms": 3442.4,
+          "process_cpu_ms": 3375.0,
+          "rtf": 1.0946,
+          "word_errors": 0,
+          "reference_words": 9,
+          "wer": 0.0,
+          "slot_hits": {
+            "name": true,
+            "time": true
+          }
+        },
+        {
+          "voice": "David",
+          "name": "Jordan",
+          "wav": "David-Jordan.wav",
+          "pcm_sha256": "965649f3912f962cf7dc3474e336d8ea820ba7e71eee4f3751bc85c6d3f5bd6c",
+          "seconds": 3.135,
+          "text": "email jordan that i will be ten minutes late",
+          "recognizer_init_ms": 174.2,
+          "decode_ms": 3193.2,
+          "process_cpu_ms": 3140.6,
+          "rtf": 1.0186,
+          "word_errors": 0,
+          "reference_words": 9,
+          "wer": 0.0,
+          "slot_hits": {
+            "name": true,
+            "time": true
+          }
+        },
+        {
+          "voice": "Mark",
+          "name": "Jordan",
+          "wav": "Mark-Jordan.wav",
+          "pcm_sha256": "85e64c15e7ee6f0561c69a1073b83e74793d086068af49cf475449e5ebae67c6",
+          "seconds": 2.975,
+          "text": "email jordan that i will be ten minutes late",
+          "recognizer_init_ms": 175.1,
+          "decode_ms": 2822.2,
+          "process_cpu_ms": 2718.8,
+          "rtf": 0.9486,
+          "word_errors": 0,
+          "reference_words": 9,
+          "wer": 0.0,
+          "slot_hits": {
+            "name": true,
+            "time": true
+          }
+        },
+        {
+          "voice": "Zira",
+          "name": "Taylor",
+          "wav": "Zira-Taylor.wav",
+          "pcm_sha256": "dfbceab7f4b67f8bd93b0dbb4ef3432bc3d2d496a2f4712a07c80df3c6a38008",
+          "seconds": 3.175,
+          "text": "email taylor that i will be ten minutes late",
+          "recognizer_init_ms": 175.7,
+          "decode_ms": 3190.1,
+          "process_cpu_ms": 3109.4,
+          "rtf": 1.0047,
+          "word_errors": 0,
+          "reference_words": 9,
+          "wer": 0.0,
+          "slot_hits": {
+            "name": true,
+            "time": true
+          }
+        },
+        {
+          "voice": "David",
+          "name": "Taylor",
+          "wav": "David-Taylor.wav",
+          "pcm_sha256": "1fe1caab793767cea3fe6a26aae15f5705eca0bf915e3c95aee70c3a65d6a3a2",
+          "seconds": 3.135,
+          "text": "email taylor that i will be ten minutes late",
+          "recognizer_init_ms": 178.5,
+          "decode_ms": 3185.9,
+          "process_cpu_ms": 3140.6,
+          "rtf": 1.0162,
+          "word_errors": 0,
+          "reference_words": 9,
+          "wer": 0.0,
+          "slot_hits": {
+            "name": true,
+            "time": true
+          }
+        },
+        {
+          "voice": "Mark",
+          "name": "Taylor",
+          "wav": "Mark-Taylor.wav",
+          "pcm_sha256": "e5f3068ea5033efdeb3e584bdbe6013231419fef09509e3ff57f8d0c9f4386d7",
+          "seconds": 2.955,
+          "text": "email taylor that i will be ten minutes late",
+          "recognizer_init_ms": 174.9,
+          "decode_ms": 3160.9,
+          "process_cpu_ms": 3046.9,
+          "rtf": 1.0697,
+          "word_errors": 0,
+          "reference_words": 9,
+          "wer": 0.0,
+          "slot_hits": {
+            "name": true,
+            "time": true
+          }
+        }
+      ]
+    }
+  ]
+}

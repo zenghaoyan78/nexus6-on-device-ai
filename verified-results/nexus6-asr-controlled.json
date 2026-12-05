@@ -1,0 +1,278 @@
+{
+  "bench_run": "benchmark_01",
+  "clips": {
+    "command": {
+      "label": "Microsoft Zira Desktop, synthetic English",
+      "path": "synthetic-zira-command.wav",
+      "pcm_sha256": "17fa97faa49b7383c6e8bba01309e46804d5cd64844cc2dc0627328571789dec",
+      "reference": "Email Alex that I will be ten minutes late.",
+      "seconds": 3.195,
+      "slots": {
+        "name": "Alex",
+        "time": "ten minutes late"
+      }
+    },
+    "digits": {
+      "label": "upstream Vosk example, first 3.5 seconds",
+      "path": "upstream-digits.wav",
+      "pcm_sha256": "b2d77119deef0e1311cfa16ee4f2acd94433b9894978c59ae3913828773f98aa",
+      "reference": "one zero zero zero one",
+      "seconds": 3.5,
+      "slots": {}
+    }
+  },
+  "device": {
+    "diagnostic_apk_sha256": "4943b3720ab216dc20e57bb49ece7ab0b5c37b45a27da2aa346bb6bae26d5009",
+    "profile": "nexus6",
+    "properties": {
+      "ro.build.id": "N6F27M",
+      "ro.build.version.sdk": "25",
+      "ro.product.cpu.abi": "armeabi-v7a",
+      "ro.product.device": "shamu",
+      "ro.product.model": "Nexus 6"
+    }
+  },
+  "measurement": "Android diagnostic instrumentation. Fresh process loads one model per clip, then performs three 20 ms batched replays at maximum speed. Decode includes recognizer construction and finalization. OS file cache uncontrolled. Memory in KiB. No microphone, VAD, USB notification, or energy measurement.",
+  "measurements": [
+    {
+      "baseline_pss_kib": 4480,
+      "bench_run": "benchmark_01",
+      "build": "N6F27M",
+      "clip": "digits",
+      "clip_ms": 3500,
+      "loaded_pss_kib": 110424,
+      "model": "vosk-model-small-en-us-0.15",
+      "model_load_ms": 2291,
+      "package": "edu.rutgers.ondevice.probe.diagnostic",
+      "pcm_sha256": "b2d77119deef0e1311cfa16ee4f2acd94433b9894978c59ae3913828773f98aa",
+      "process_64bit": false,
+      "process_peak_rss_kib": 159656,
+      "samples": 56000,
+      "sdk": 25,
+      "trials": [
+        {
+          "decode_total_ms": 3915,
+          "process_cpu_ms": 3774,
+          "pss_after_kib": 122783,
+          "recognizer_init_ms": 308,
+          "reference_words": 5,
+          "rtf": 1.1185714285714285,
+          "slot_hits": {},
+          "text": "one zero zero zero one",
+          "wer": 0.0,
+          "word_errors": 0
+        },
+        {
+          "decode_total_ms": 3971,
+          "process_cpu_ms": 3831,
+          "pss_after_kib": 120651,
+          "recognizer_init_ms": 309,
+          "reference_words": 5,
+          "rtf": 1.1345714285714286,
+          "slot_hits": {},
+          "text": "one zero zero zero one",
+          "wer": 0.0,
+          "word_errors": 0
+        },
+        {
+          "decode_total_ms": 3729,
+          "process_cpu_ms": 3692,
+          "pss_after_kib": 119348,
+          "recognizer_init_ms": 304,
+          "reference_words": 5,
+          "rtf": 1.0654285714285714,
+          "slot_hits": {},
+          "text": "one zero zero zero one",
+          "wer": 0.0,
+          "word_errors": 0
+        }
+      ]
+    },
+    {
+      "baseline_pss_kib": 4436,
+      "bench_run": "benchmark_01",
+      "build": "N6F27M",
+      "clip": "digits",
+      "clip_ms": 3500,
+      "loaded_pss_kib": 299565,
+      "model": "vosk-model-en-us-0.22-lgraph",
+      "model_load_ms": 5403,
+      "package": "edu.rutgers.ondevice.probe.diagnostic",
+      "pcm_sha256": "b2d77119deef0e1311cfa16ee4f2acd94433b9894978c59ae3913828773f98aa",
+      "process_64bit": false,
+      "process_peak_rss_kib": 365860,
+      "samples": 56000,
+      "sdk": 25,
+      "trials": [
+        {
+          "decode_total_ms": 17356,
+          "process_cpu_ms": 16843,
+          "pss_after_kib": 321080,
+          "recognizer_init_ms": 565,
+          "reference_words": 5,
+          "rtf": 4.958857142857143,
+          "slot_hits": {},
+          "text": "one zero zero zero one",
+          "wer": 0.0,
+          "word_errors": 0
+        },
+        {
+          "decode_total_ms": 16880,
+          "process_cpu_ms": 16384,
+          "pss_after_kib": 326296,
+          "recognizer_init_ms": 559,
+          "reference_words": 5,
+          "rtf": 4.822857142857143,
+          "slot_hits": {},
+          "text": "one zero zero zero one",
+          "wer": 0.0,
+          "word_errors": 0
+        },
+        {
+          "decode_total_ms": 16986,
+          "process_cpu_ms": 16579,
+          "pss_after_kib": 326057,
+          "recognizer_init_ms": 564,
+          "reference_words": 5,
+          "rtf": 4.853142857142857,
+          "slot_hits": {},
+          "text": "one zero zero zero one",
+          "wer": 0.0,
+          "word_errors": 0
+        }
+      ]
+    },
+    {
+      "baseline_pss_kib": 4372,
+      "bench_run": "benchmark_01",
+      "build": "N6F27M",
+      "clip": "command",
+      "clip_ms": 3195,
+      "loaded_pss_kib": 111729,
+      "model": "vosk-model-small-en-us-0.15",
+      "model_load_ms": 2255,
+      "package": "edu.rutgers.ondevice.probe.diagnostic",
+      "pcm_sha256": "17fa97faa49b7383c6e8bba01309e46804d5cd64844cc2dc0627328571789dec",
+      "process_64bit": false,
+      "process_peak_rss_kib": 161244,
+      "samples": 51120,
+      "sdk": 25,
+      "trials": [
+        {
+          "decode_total_ms": 4640,
+          "process_cpu_ms": 4508,
+          "pss_after_kib": 124289,
+          "recognizer_init_ms": 306,
+          "reference_words": 9,
+          "rtf": 1.4522691705790298,
+          "slot_hits": {
+            "name": true,
+            "time": true
+          },
+          "text": "email alex that i will be ten minutes late",
+          "wer": 0.0,
+          "word_errors": 0
+        },
+        {
+          "decode_total_ms": 4871,
+          "process_cpu_ms": 4692,
+          "pss_after_kib": 124073,
+          "recognizer_init_ms": 305,
+          "reference_words": 9,
+          "rtf": 1.5245696400625979,
+          "slot_hits": {
+            "name": true,
+            "time": true
+          },
+          "text": "email alex that i will be ten minutes late",
+          "wer": 0.0,
+          "word_errors": 0
+        },
+        {
+          "decode_total_ms": 4597,
+          "process_cpu_ms": 4448,
+          "pss_after_kib": 124218,
+          "recognizer_init_ms": 306,
+          "reference_words": 9,
+          "rtf": 1.438810641627543,
+          "slot_hits": {
+            "name": true,
+            "time": true
+          },
+          "text": "email alex that i will be ten minutes late",
+          "wer": 0.0,
+          "word_errors": 0
+        }
+      ]
+    },
+    {
+      "baseline_pss_kib": 4419,
+      "bench_run": "benchmark_01",
+      "build": "N6F27M",
+      "clip": "command",
+      "clip_ms": 3195,
+      "loaded_pss_kib": 301471,
+      "model": "vosk-model-en-us-0.22-lgraph",
+      "model_load_ms": 5368,
+      "package": "edu.rutgers.ondevice.probe.diagnostic",
+      "pcm_sha256": "17fa97faa49b7383c6e8bba01309e46804d5cd64844cc2dc0627328571789dec",
+      "process_64bit": false,
+      "process_peak_rss_kib": 380060,
+      "samples": 51120,
+      "sdk": 25,
+      "trials": [
+        {
+          "decode_total_ms": 22779,
+          "process_cpu_ms": 22249,
+          "pss_after_kib": 334291,
+          "recognizer_init_ms": 557,
+          "reference_words": 9,
+          "rtf": 7.129577464788732,
+          "slot_hits": {
+            "name": true,
+            "time": true
+          },
+          "text": "email alex that i will be ten minutes late",
+          "wer": 0.0,
+          "word_errors": 0
+        },
+        {
+          "decode_total_ms": 22243,
+          "process_cpu_ms": 21701,
+          "pss_after_kib": 337239,
+          "recognizer_init_ms": 558,
+          "reference_words": 9,
+          "rtf": 6.961815336463224,
+          "slot_hits": {
+            "name": true,
+            "time": true
+          },
+          "text": "email alex that i will be ten minutes late",
+          "wer": 0.0,
+          "word_errors": 0
+        },
+        {
+          "decode_total_ms": 24336,
+          "process_cpu_ms": 23826,
+          "pss_after_kib": 341118,
+          "recognizer_init_ms": 550,
+          "reference_words": 9,
+          "rtf": 7.616901408450704,
+          "slot_hits": {
+            "name": true,
+            "time": true
+          },
+          "text": "email alex that i will be ten minutes late",
+          "wer": 0.0,
+          "word_errors": 0
+        }
+      ]
+    }
+  ],
+  "model_zip_sha256": {
+    "vosk-model-en-us-0.22-lgraph": "d9838b4aaa82a75c4a17f5aca300eaca129aaab2a7cbf951bafbb500eb9c4334",
+    "vosk-model-small-en-us-0.15": "30f26242c4eb449f948e42cb302dd7a686cb29a3423a8367f99ff41780942498"
+  },
+  "status": "complete",
+  "target": "Nexus 6"
+}

@@ -1,0 +1,221 @@
+{
+  "platform": "Windows-11-10.0.26200-SP0",
+  "architecture": "AMD64",
+  "runtime": "vosk-win64 0.3.45",
+  "measurement": "Windows host; independent process per model; 20 ms frames fed at maximum speed. Decode includes recognizer initialization and finalization; model load excludes archive extraction. File cache uncontrolled. Peak working set covers the whole worker; no VAD, USB, notification, phone energy or phone memory measured.",
+  "clips": [
+    {
+      "label": "upstream Vosk example, first 3.5 seconds",
+      "reference": "one zero zero zero one",
+      "slots": {},
+      "seconds": 3.5,
+      "pcm_sha256": "b2d77119deef0e1311cfa16ee4f2acd94433b9894978c59ae3913828773f98aa"
+    },
+    {
+      "label": "Microsoft Zira Desktop, synthetic English",
+      "reference": "Email Alex that I will be ten minutes late.",
+      "slots": {
+        "name": "Alex",
+        "time": "ten minutes late"
+      },
+      "seconds": 3.195,
+      "pcm_sha256": "17fa97faa49b7383c6e8bba01309e46804d5cd64844cc2dc0627328571789dec"
+    }
+  ],
+  "models": [
+    {
+      "model": "vosk-model-small-en-us-0.15",
+      "load_ms": 243.8,
+      "peak_before_model_mib": 27.0,
+      "clips": [
+        {
+          "clip": "upstream Vosk example, first 3.5 seconds",
+          "trials": [
+            {
+              "text": "one zero zero zero one",
+              "recognizer_init_ms": 98.3,
+              "decode_ms": 643.9,
+              "process_cpu_ms": 640.6,
+              "rtf": 0.184,
+              "word_errors": 0,
+              "reference_words": 5,
+              "wer": 0.0,
+              "slot_hits": {}
+            },
+            {
+              "text": "one zero zero zero one",
+              "recognizer_init_ms": 104.7,
+              "decode_ms": 625.3,
+              "process_cpu_ms": 609.4,
+              "rtf": 0.1786,
+              "word_errors": 0,
+              "reference_words": 5,
+              "wer": 0.0,
+              "slot_hits": {}
+            },
+            {
+              "text": "one zero zero zero one",
+              "recognizer_init_ms": 101.9,
+              "decode_ms": 622.4,
+              "process_cpu_ms": 593.8,
+              "rtf": 0.1778,
+              "word_errors": 0,
+              "reference_words": 5,
+              "wer": 0.0,
+              "slot_hits": {}
+            }
+          ],
+          "median_decode_ms": 625.3
+        },
+        {
+          "clip": "Microsoft Zira Desktop, synthetic English",
+          "trials": [
+            {
+              "text": "email alex that i will be ten minutes late",
+              "recognizer_init_ms": 98.9,
+              "decode_ms": 629.1,
+              "process_cpu_ms": 609.4,
+              "rtf": 0.1969,
+              "word_errors": 0,
+              "reference_words": 9,
+              "wer": 0.0,
+              "slot_hits": {
+                "name": true,
+                "time": true
+              }
+            },
+            {
+              "text": "email alex that i will be ten minutes late",
+              "recognizer_init_ms": 96.1,
+              "decode_ms": 652.6,
+              "process_cpu_ms": 640.6,
+              "rtf": 0.2043,
+              "word_errors": 0,
+              "reference_words": 9,
+              "wer": 0.0,
+              "slot_hits": {
+                "name": true,
+                "time": true
+              }
+            },
+            {
+              "text": "email alex that i will be ten minutes late",
+              "recognizer_init_ms": 96.4,
+              "decode_ms": 658.9,
+              "process_cpu_ms": 656.2,
+              "rtf": 0.2062,
+              "word_errors": 0,
+              "reference_words": 9,
+              "wer": 0.0,
+              "slot_hits": {
+                "name": true,
+                "time": true
+              }
+            }
+          ],
+          "median_decode_ms": 652.6
+        }
+      ],
+      "process_peak_working_set_mib": 166.9,
+      "model_zip_sha256": "30f26242c4eb449f948e42cb302dd7a686cb29a3423a8367f99ff41780942498",
+      "model_zip_bytes": 41205931
+    },
+    {
+      "model": "vosk-model-en-us-0.22-lgraph",
+      "load_ms": 605.3,
+      "peak_before_model_mib": 26.7,
+      "clips": [
+        {
+          "clip": "upstream Vosk example, first 3.5 seconds",
+          "trials": [
+            {
+              "text": "one zero zero zero one",
+              "recognizer_init_ms": 197.1,
+              "decode_ms": 2849.8,
+              "process_cpu_ms": 2843.8,
+              "rtf": 0.8142,
+              "word_errors": 0,
+              "reference_words": 5,
+              "wer": 0.0,
+              "slot_hits": {}
+            },
+            {
+              "text": "one zero zero zero one",
+              "recognizer_init_ms": 177.7,
+              "decode_ms": 2804.1,
+              "process_cpu_ms": 2734.4,
+              "rtf": 0.8012,
+              "word_errors": 0,
+              "reference_words": 5,
+              "wer": 0.0,
+              "slot_hits": {}
+            },
+            {
+              "text": "one zero zero zero one",
+              "recognizer_init_ms": 181.7,
+              "decode_ms": 2798.9,
+              "process_cpu_ms": 2765.6,
+              "rtf": 0.7997,
+              "word_errors": 0,
+              "reference_words": 5,
+              "wer": 0.0,
+              "slot_hits": {}
+            }
+          ],
+          "median_decode_ms": 2804.1
+        },
+        {
+          "clip": "Microsoft Zira Desktop, synthetic English",
+          "trials": [
+            {
+              "text": "email alex that i will be ten minutes late",
+              "recognizer_init_ms": 175.2,
+              "decode_ms": 3772.1,
+              "process_cpu_ms": 3718.8,
+              "rtf": 1.1806,
+              "word_errors": 0,
+              "reference_words": 9,
+              "wer": 0.0,
+              "slot_hits": {
+                "name": true,
+                "time": true
+              }
+            },
+            {
+              "text": "email alex that i will be ten minutes late",
+              "recognizer_init_ms": 185.2,
+              "decode_ms": 3665.7,
+              "process_cpu_ms": 3609.4,
+              "rtf": 1.1473,
+              "word_errors": 0,
+              "reference_words": 9,
+              "wer": 0.0,
+              "slot_hits": {
+                "name": true,
+                "time": true
+              }
+            },
+            {
+              "text": "email alex that i will be ten minutes late",
+              "recognizer_init_ms": 190.2,
+              "decode_ms": 3794.8,
+              "process_cpu_ms": 3750.0,
+              "rtf": 1.1877,
+              "word_errors": 0,
+              "reference_words": 9,
+              "wer": 0.0,
+              "slot_hits": {
+                "name": true,
+                "time": true
+              }
+            }
+          ],
+          "median_decode_ms": 3772.1
+        }
+      ],
+      "process_peak_working_set_mib": 410.6,
+      "model_zip_sha256": "d9838b4aaa82a75c4a17f5aca300eaca129aaab2a7cbf951bafbb500eb9c4334",
+      "model_zip_bytes": 130557655
+    }
+  ]
+}

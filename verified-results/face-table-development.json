@@ -1,0 +1,37 @@
+{
+  "status": "scored",
+  "hand": "left",
+  "native_role": "development",
+  "conditions": {
+    "raise_to_face": {
+      "recorded": 6,
+      "accepted": 3,
+      "paired_scored": 3,
+      "phone_dry_hits": 3,
+      "fixed_3000_hits": 3,
+      "shadow_hits": 3,
+      "ambiguous": 0,
+      "excluded": {
+        "review_redraw": 3
+      },
+      "orientation_by_scored_baseline_gate": {
+        "endpoint_not_down": 3
+      }
+    },
+    "place_face_down_on_table": {
+      "recorded": 3,
+      "accepted": 3,
+      "paired_scored": 3,
+      "phone_dry_hits": 3,
+      "fixed_3000_hits": 3,
+      "shadow_hits": 3,
+      "ambiguous": 0,
+      "excluded": {},
+      "orientation_by_scored_baseline_gate": {
+        "down_short_hold": 3
+      }
+    }
+  },
+  "apk_sha256": "3c0c6fe6ce3a397235b1b6989f890c6918aba289ed3abce8837b16b21f941369",
+  "raw_session_outcome": "stopped_by_user"
+}

@@ -1,0 +1,25 @@
+{
+  "stages": {
+    "jdk": {
+      "status": "passed"
+    },
+    "far_java": {
+      "status": "passed"
+    },
+    "android_sdk": {
+      "status": "passed"
+    },
+    "diagnostic_apk": {
+      "status": "passed",
+      "package": "edu.rutgers.ondevice.probe.diagnostic",
+      "apk": "windows-dev/.runtime/nexus6/Nexus6Lab-Diagnostic.apk",
+      "apk_sha256": "4943b3720ab216dc20e57bb49ece7ab0b5c37b45a27da2aa346bb6bae26d5009"
+    },
+    "usb_drafts": {
+      "status": "passed"
+    },
+    "asr": {
+      "status": "passed"
+    }
+  }
+}
