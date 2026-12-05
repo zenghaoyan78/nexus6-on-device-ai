@@ -1,0 +1,25 @@
+<manifest xmlns:android="http://schemas.android.com/apk/res/android" package="edu.rutgers.ondevice.probe">
+    <uses-sdk android:minSdkVersion="25" android:targetSdkVersion="25"/>
+    <uses-permission android:name="android.permission.RECORD_AUDIO"/>
+    <uses-permission android:name="android.permission.VIBRATE"/>
+    <uses-permission android:name="android.permission.WAKE_LOCK"/>
+    <application android:label="Nexus 6 Lab" android:allowBackup="false" android:debuggable="true"
+                 android:theme="@android:style/Theme.Material.Light">
+        <activity android:name=".ProbeActivity" android:exported="true" android:launchMode="singleTop">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN"/>
+                <category android:name="android.intent.category.LAUNCHER"/>
+            </intent-filter>
+        </activity>
+        <activity android:name=".VoiceTrial" android:exported="false"/>
+        <activity android:name=".DemoDraftActivity" android:exported="false"/>
+        <receiver android:name=".DemoResultReceiver" android:exported="true"
+                  android:permission="android.permission.DUMP"/>
+        <activity android:name=".PosePilot" android:exported="false"/>
+        <activity android:name=".DailyWalk" android:exported="false" android:launchMode="singleTop"/>
+        <service android:name=".Standby" android:exported="false"/>
+        <service android:name=".SensorCapture" android:exported="false"/>
+    </application>
+    <instrumentation android:name=".SpeechBenchmark" android:targetPackage="edu.rutgers.ondevice.probe"/>
+    <instrumentation android:name=".StandbyProbe" android:targetPackage="edu.rutgers.ondevice.probe"/>
+</manifest>
