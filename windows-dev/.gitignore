@@ -1,0 +1,14 @@
+.venv/
+.mplconfig/
+__pycache__/
+*.py[cod]
+.DS_Store
+.runtime/
+data/mitdb/
+data/*.zip
+results/
+midterm/data/mitdb/
+midterm/data/*.zip
+midterm/results/
+.env
+.env.*
