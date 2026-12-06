@@ -28,6 +28,7 @@ public class ProbeActivity extends Activity {
 
     @Override public void onCreate(Bundle state) {
         super.onCreate(state);
+        new UsbAudioSpool(getFilesDir()).sweep(System.currentTimeMillis(), false);
         setTitle("edu.rutgers.ondevice.probe.diagnostic".equals(getPackageName())
                 ? "Nexus 6 Lab Diagnostic" : "Nexus 6 Lab Standard");
         LinearLayout layout = new LinearLayout(this);
@@ -61,11 +62,13 @@ public class ProbeActivity extends Activity {
         layout.addView(walk, 0);
         standbyButton(layout, "USB demo (stop on FAR)", Standby.DEMO, 0);
         standbyButton(layout, "USB demo (ignore FAR)", Standby.DEMO_OBSERVE_FAR, 1);
+        standbyButton(layout, "USB demo (Windows speech)", Standby.DEMO_WINDOWS, 0);
         TextView demoHelp = new TextView(this);
         demoHelp.setText("USB demo: raise to your cheek and speak after one pulse. "
                 + "FAR means the phone moved away. Flip face down before two pulses to discard. "
-                + "Two pulses accept the turn. Three confirm cancellation.");
-        layout.addView(demoHelp, 2);
+                + "Two pulses accept the turn. Three confirm cancellation. "
+                + "Windows speech sends accepted audio to the USB computer. The other modes transcribe on the phone.");
+        layout.addView(demoHelp, 3);
         status = new TextView(this);
         layout.addView(status);
         ScrollView scroll = new ScrollView(this);

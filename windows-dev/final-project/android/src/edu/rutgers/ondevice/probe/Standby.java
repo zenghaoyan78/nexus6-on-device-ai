@@ -13,6 +13,7 @@ import java.util.UUID;
 public class Standby extends Service implements SensorEventListener {
     static final String BASELINE = "proximity", MOTION = "motion_first", DEMO = "demo", STOP = "stop";
     static final String DEMO_OBSERVE_FAR = "demo_observe_far";
+    static final String DEMO_WINDOWS = "demo_windows_speech";
     static volatile String state = "", lastResult = "";
     static String captureOwner;
     private static final int NOTE = 32;
@@ -26,6 +27,15 @@ public class Standby extends Service implements SensorEventListener {
     private String mode;
     private boolean demo;
     private boolean closeOnFar;
+    private boolean usbSpeech;
+    private UsbAudioSpool usbSpool;
+    private final Runnable expireUsbAudio = new Runnable() {
+        public void run() {
+            main.removeCallbacks(this);
+            long next = usbSpool.sweep(System.currentTimeMillis(), false);
+            if (next != Long.MAX_VALUE) main.postDelayed(this, next);
+        }
+    };
     private DemoTurn demoTurn;
     private long windowStartNs, windowEndNs;
     private PowerManager power;
@@ -50,6 +60,8 @@ public class Standby extends Service implements SensorEventListener {
 
     @Override public void onCreate() {
         super.onCreate();
+        usbSpool = new UsbAudioSpool(getFilesDir());
+        expireUsbAudio.run();
         sensors = (SensorManager) getSystemService(SENSOR_SERVICE);
         power = (PowerManager) getSystemService(POWER_SERVICE);
         lock = power.newWakeLock(PowerManager.PARTIAL_WAKE_LOCK, "Nexus6Lab:gesture");
@@ -63,7 +75,8 @@ public class Standby extends Service implements SensorEventListener {
         String action = i == null ? null : i.getAction();
         if (STOP.equals(action)) { ending = true; stopSelf(); return START_NOT_STICKY; }
         if (ending || mode != null) return START_NOT_STICKY;
-        closeOnFar = DEMO.equals(action);
+        usbSpeech = DEMO_WINDOWS.equals(action);
+        closeOnFar = usbSpeech || DEMO.equals(action);
         demo = closeOnFar || DEMO_OBSERVE_FAR.equals(action);
         if (!demo && !MOTION.equals(action) && !BASELINE.equals(action)) { stopSelf(); return START_NOT_STICKY; }
         mode = demo ? MOTION : action;
@@ -91,6 +104,7 @@ public class Standby extends Service implements SensorEventListener {
             mark("armed", 0);
             if (demo) {
                 mark(closeOnFar ? "demo_far_stop_350ms" : "demo_far_observe_only", 0);
+                if (usbSpeech) mark("demo_windows_speech", 0);
                 update(demoReadyText());
             }
         } catch (Exception e) { fail("registration_error"); }
@@ -112,6 +126,7 @@ public class Standby extends Service implements SensorEventListener {
     }
 
     private String demoReadyText() {
+        if (usbSpeech) return "Windows speech ready. Raise to speak.";
         return closeOnFar ? "Demo ready. Raise to speak." : "Demo ready. Moving away will not stop recording.";
     }
 
@@ -190,9 +205,10 @@ public class Standby extends Service implements SensorEventListener {
         mark("voice_trigger", nearNs);
         if (demo) {
             windowStartNs = nearNs;
-            demoTurn = new DemoTurn(this, sensors, closeOnFar, new DemoTurn.Owner() {
+            demoTurn = new DemoTurn(this, sensors, closeOnFar, usbSpeech, new DemoTurn.Owner() {
                 public void status(String message) { update(message); }
                 public void recordOutcome(String id, String kind, boolean farStopRequested) {
+                    if (usbSpeech && "transcript".equals(kind)) expireUsbAudio.run();
                     // One private trace row per terminal event. No recognized text or audio.
                     mark("demo_outcome utterance_id=" + id + " far_policy="
                             + (closeOnFar ? "stop_350ms" : "observe_only")
@@ -248,6 +264,7 @@ public class Standby extends Service implements SensorEventListener {
         ending = true;
         main.removeCallbacksAndMessages(null);
         if (demoTurn != null) demoTurn.abort();
+        if (usbSpeech) usbSpool.sweep(System.currentTimeMillis(), true);
         if (engine != null) { engine.close(); engine = null; }
         disableProximity();
         sensors.unregisterListener(this);

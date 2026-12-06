@@ -21,10 +21,10 @@ final class VoiceEngine {
     private static final int RATE = 16000;
     private final Context context;
     private final Listener listener;
-    private final boolean keepAudio, autoHaptics;
+    private final boolean keepAudio, autoHaptics, usbSpeech;
     private final Handler main = new Handler(Looper.getMainLooper());
     private final ExecutorService capture = Executors.newSingleThreadExecutor();
-    private final ExecutorService decode = Executors.newSingleThreadExecutor();
+    private final ExecutorService decode;
     private volatile boolean stopped, finishInput;
     private Model model;
     private String modelError;
@@ -34,10 +34,22 @@ final class VoiceEngine {
     }
 
     VoiceEngine(Context context, boolean keepAudio, boolean autoHaptics, Listener listener) {
+        this(context, keepAudio, autoHaptics, false, listener);
+    }
+
+    static VoiceEngine forUsb(Context context, Listener listener) {
+        return new VoiceEngine(context, true, false, true, listener);
+    }
+
+    private VoiceEngine(Context context, boolean keepAudio, boolean autoHaptics, boolean usbSpeech,
+                        Listener listener) {
+        this.usbSpeech = usbSpeech;
         this.autoHaptics = autoHaptics;
         this.context = context.getApplicationContext();
         this.keepAudio = keepAudio;
         this.listener = listener;
+        decode = usbSpeech ? null : Executors.newSingleThreadExecutor();
+        if (usbSpeech) return;
         decode.execute(() -> {
             try {
                 if (!stopped) model = new Model(SpeechAssets.prepareModel(this.context).getAbsolutePath());
@@ -53,7 +65,7 @@ final class VoiceEngine {
     void close() {
         if (stopped) return;
         stopped = true;
-        capture.execute(() -> {
+        if (decode != null) capture.execute(() -> {
             decode.execute(() -> { if (model != null) model.close(); });
             decode.shutdown();
         });
@@ -64,6 +76,31 @@ final class VoiceEngine {
         Vibrator vibrator = (Vibrator) context.getSystemService(Context.VIBRATOR_SERVICE);
         if (end) vibrator.vibrate(new long[]{0, 40, 90, 40}, -1);
         else vibrator.vibrate(35);
+    }
+
+    private static AudioRecord openMic(int source, int buffer) throws IOException {
+        AudioRecord mic = new AudioRecord(source, RATE, AudioFormat.CHANNEL_IN_MONO,
+                AudioFormat.ENCODING_PCM_16BIT, buffer);
+        boolean recording = false;
+        try {
+            if (mic.getState() != AudioRecord.STATE_INITIALIZED) throw new IOException("Mic unavailable");
+            mic.startRecording();
+            recording = mic.getRecordingState() == AudioRecord.RECORDSTATE_RECORDING;
+            if (!recording) throw new IOException("Microphone did not start");
+            return mic;
+        } finally {
+            if (!recording) mic.release();
+        }
+    }
+
+    private AudioRecord openMic(int buffer) throws IOException {
+        if (usbSpeech) {
+            try { return openMic(MediaRecorder.AudioSource.VOICE_RECOGNITION, buffer); }
+            catch (IOException | IllegalArgumentException | IllegalStateException unavailable) {
+                Log.i("Nexus6Lab", "Voice recognition input unavailable; using microphone");
+            }
+        }
+        return openMic(MediaRecorder.AudioSource.MIC, buffer);
     }
 
     // Classify the branch the capture thread actually took. A late FAR
@@ -105,6 +142,7 @@ final class VoiceEngine {
             return;
         }
         SpeechSession session = new SpeechSession();
+        SpeechWindow usbWindow = usbSpeech ? new SpeechWindow(true) : null;
         ByteArrayOutputStream raw = keepAudio ? new ByteArrayOutputStream() : null;
         int bytes = 0;
         boolean speechStarted = false;
@@ -116,10 +154,7 @@ final class VoiceEngine {
         try {
             int min = AudioRecord.getMinBufferSize(RATE, AudioFormat.CHANNEL_IN_MONO, AudioFormat.ENCODING_PCM_16BIT);
             if (min <= 0) throw new IOException("16 kHz input unavailable");
-            mic = new AudioRecord(MediaRecorder.AudioSource.MIC, RATE, AudioFormat.CHANNEL_IN_MONO,
-                    AudioFormat.ENCODING_PCM_16BIT, Math.max(6400, min));
-            mic.startRecording();
-            if (mic.getRecordingState() != AudioRecord.RECORDSTATE_RECORDING) throw new IOException("Mic unavailable");
+            mic = openMic(Math.max(6400, min));
             opened = SystemClock.elapsedRealtime();
             byte[] frame = new byte[SpeechWindow.BYTES];
             int filled = 0;
@@ -142,18 +177,18 @@ final class VoiceEngine {
                 if (filled < frame.length) continue;
                 if (raw != null) raw.write(frame);
                 bytes += frame.length;
-                SpeechWindow.Event event = session.accept(frame);
+                SpeechWindow.Event event = usbSpeech ? usbWindow.accept(frame) : session.accept(frame);
                 if (event == SpeechWindow.Event.START) {
                     speechStarted = true;
                     speechMs = bytes / 32;
-                    decode.execute(() -> transcribe(session));
+                    if (!usbSpeech) decode.execute(() -> transcribe(session));
                 }
                 if (event == SpeechWindow.Event.QUIET || event == SpeechWindow.Event.END
                         || event == SpeechWindow.Event.LIMIT) {
                     session.reason = event.toString();
                     break;
                 }
-                frame = new byte[SpeechWindow.BYTES];
+                if (!usbSpeech) frame = new byte[SpeechWindow.BYTES];
                 filled = 0;
             }
         } catch (Exception e) { session.error = e.toString(); }
@@ -164,7 +199,7 @@ final class VoiceEngine {
                 finally { mic.release(); }
             }
             final long micReleasedMs = SystemClock.elapsedRealtime();
-            session.audio = raw == null ? null : raw.toByteArray();
+            session.audio = raw == null || stopped ? null : raw.toByteArray();
             final int audioMs = bytes / 32;
             Log.i("Nexus6Lab", "v2 capture first_read_ms=" + firstMs + " audio_ms=" + audioMs
                     + " stop=" + session.reason + " error=" + (session.error != null));
@@ -173,7 +208,10 @@ final class VoiceEngine {
                 if (audioMs > 0 && autoHaptics) buzz(true);
                 if (session.error != null) listener.failed(session.error, session.audio);
                 else if ("QUIET".equals(session.reason)) listener.failed("No speech detected", session.audio);
-                else listener.processing(micReleasedMs);
+                else {
+                    listener.processing(micReleasedMs);
+                    if (usbSpeech) listener.result(null, session.audio);
+                }
             });
             session.finish();
             receipt(id, closeReason(session.reason, tookFarBranch, session.error != null),
