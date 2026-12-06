@@ -256,10 +256,12 @@ def peak_working_set_mib():
     return round(info.peak_working_set / 1048576, 1)
 
 
-def decode(api, model, pcm):
+def decode(api, model, pcm, recognizer=None):
+    """Decode one clip, taking ownership of an optional fresh, prepared recognizer."""
     start = time.perf_counter()
     cpu_start = time.process_time()
-    recognizer = api.vosk_recognizer_new(model, 16000.0)
+    if recognizer is None:
+        recognizer = api.vosk_recognizer_new(model, 16000.0)
     if not recognizer:
         raise RuntimeError("Vosk could not initialize a recognizer")
     ready = time.perf_counter()
