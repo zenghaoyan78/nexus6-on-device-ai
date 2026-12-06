@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Exercise production DemoTurn and DemoFlip on a host JDK without a device or Android runtime."""
 import json
+import base64
 from pathlib import Path
 import subprocess
 import sys
@@ -32,6 +33,12 @@ STUBS = {
         public static final java.util.List<Integer> pulses = new java.util.ArrayList<>();
         public void vibrate(long ms) { pulses.add(1); }
         public void vibrate(long[] pattern, int repeat) { pulses.add(pattern.length / 2); }
+    """,
+    "android.util.Base64": """
+        public static final int NO_WRAP = 2;
+        public static String encodeToString(byte[] bytes, int flags) {
+            return java.util.Base64.getEncoder().encodeToString(bytes);
+        }
     """,
     "android.os.Looper": "public static Looper getMainLooper() { return new Looper(); }",
     "android.os.Handler": """
@@ -67,7 +74,8 @@ STUBS = {
             return "\"" + s.replace("\\", "\\\\").replace("\"", "\\\"") + "\"";
         }
         public JSONObject put(String key, Object value) {
-            fields.add(quote(key) + ":" + (value instanceof Number ? value : quote(value.toString())));
+            fields.add(quote(key) + ":" + (value instanceof Number || value instanceof JSONObject
+                    ? value : quote(value.toString())));
             return this;
         }
         public String toString() { return fields.toString(); }
@@ -81,6 +89,9 @@ STUBS = {
             void failed(String text, byte[] audio);
         }
         static int farCount;
+        static VoiceEngine forUsb(android.content.Context c, Listener listener) {
+            return new VoiceEngine(c, true, false, listener);
+        }
         VoiceEngine(android.content.Context c, boolean keepAudio, boolean haptics, Listener listener) {}
         void start(long ns, String id) { java.util.UUID.fromString(id); }
         void close() {}
@@ -98,9 +109,25 @@ def run(root):
         source.parent.mkdir(parents=True, exist_ok=True)
         source.write_text(f"package {package};\npublic {kind} {cls} {{\n{members}\n}}", encoding="utf-8")
         sources.append(source)
-    sources.extend([SOURCE / "DemoTurn.java", SOURCE / "DemoFlip.java", SOURCE / "DemoLatency.java", HERE / "DemoTurnCheck.java"])
+    sources.extend([SOURCE / "DemoTurn.java", SOURCE / "DemoFlip.java", SOURCE / "DemoLatency.java",
+                    SOURCE / "UsbAudioSpool.java", HERE / "DemoTurnCheck.java"])
     subprocess.run(["javac", "-encoding", "UTF-8", "--release", "8", "-d", root, *sources], check=True)
     subprocess.run(["java", "-cp", root, PACKAGE + ".DemoTurnCheck", root], check=True)
+
+    for name, kinds in (("usb_accept", ["listening", "closed", "transcript"]),
+                        ("usb_cancel", ["listening", "cancelled"]), ("usb_abort", ["listening", "error"])):
+        rows = [json.loads(f.read_text(encoding="utf-8")) for f in (root / name / "demo/events").glob("*.json")]
+        assert sorted(r["kind"] for r in rows) == sorted(kinds)
+        for row in rows:
+            assert "text" not in row
+            if row["kind"] == "transcript":
+                assert row["event_id"] == row["utterance_id"] and row["capture_end_elapsed_ms"] == 1234
+                audio = row["audio"]
+                assert (audio["encoding"], audio["channels"], audio["sample_rate"]) == ("pcm_s16le", 1, 16000)
+                assert base64.b64decode(audio["data"], validate=True) == bytes(range(256)) * 1000
+            else:
+                assert "audio" not in row
+    print("PASS: maximum-length USB payload round-trip; flip and stop leave no audio; ACK, expiry and cleanup")
 
     expected = {
         "early": ["listening", "closed", "transcript"],

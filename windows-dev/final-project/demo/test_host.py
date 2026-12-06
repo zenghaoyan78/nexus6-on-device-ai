@@ -6,8 +6,10 @@ import tempfile
 import threading
 import unittest
 import uuid
+from unittest.mock import Mock
 
-from host import Adb, KINDS, PACKAGE, REMOTE, Store, generate_model_draft, replay, return_drafts
+from host import (Adb, KINDS, MAX_PCM_BYTES, PACKAGE, REMOTE, Store, generate_model_draft, ingest_received,
+                  read_wire_event, replay, return_drafts)
 
 
 def event(uid, kind, **fields):
@@ -54,6 +56,96 @@ class Mailbox(Adb):
 
 
 class BridgeTest(unittest.TestCase):
+    def test_committed_pcm_to_draft_survives_lost_phone_ack(self):
+        uid = str(uuid.uuid4())
+        pcm = bytes(range(64)) * 1024
+        audio = dict(encoding="pcm_s16le", sample_rate=16000, channels=1,
+                     data=base64.b64encode(pcm).decode("ascii"))
+        phone = Mailbox(diagnostic=True)
+        phone.put(event(uid, "closed"), event(uid, "transcript", audio=audio))
+        free_text = "Remember the blue capacitor on bench five"
+        speech = Mock()
+        speech.transcribe.return_value = dict(text=free_text, backend="test_asr", denoise="raw",
+                                               preprocess_ms=1, decode_ms=23)
+        wake = threading.Event()
+        with tempfile.TemporaryDirectory() as temp:
+            db = Path(temp) / "voice.db"
+            first = Store(db, "usb-diagnostic")
+            try:
+                ingest_received(first, phone.read_events(first.known()), speech, wake, {})
+                self.assertTrue(wake.is_set())
+                self.assertNotIn(audio["data"], "\n".join(first.db.iterdump()))
+                phone.lose_first_ack = True
+                with self.assertRaises(ConnectionError):
+                    return_drafts(first, phone, generate_model_draft)
+            finally:
+                first.db.close()
+            again = Store(db, "usb-diagnostic")
+            try:
+                ingest_received(again, phone.read_events(again.known()), speech, wake, {})
+                return_drafts(again, phone, generate_model_draft)
+                state = again.snapshot()
+                self.assertEqual((state["cards"][0]["body"], state["cards"][0]["status"]),
+                                 (free_text, "delivered"))
+                self.assertEqual(state["speech_timing"]["decode_ms"], 23)
+                self.assertIsNotNone(state["speech_timing"]["draft_ms"])
+                self.assertGreaterEqual(state["speech_timing"]["read_ms"], 0)
+                self.assertNotIn(audio["data"], json.dumps(state))
+                self.assertEqual(state["desktop_latency"]["count"], 0)
+                again.accept_receipt(dict(state["cards"][0], capture_to_notification_ms=1275))
+                self.assertEqual(again.snapshot()["desktop_latency"],
+                                 {"count": 1, "median_ms": 1275, "p95_ms": 1275})
+            finally:
+                again.db.close()
+            self.assertNotIn(pcm, db.read_bytes())
+        speech.transcribe.assert_called_once_with(pcm)
+        self.assertEqual(phone.broadcasts, 1)
+
+    def test_cancel_blank_or_temporarily_unavailable_speech(self):
+        store = Store(":memory:", "usb")
+        self.addCleanup(store.db.close)
+        phone = Mailbox()
+        wake = threading.Event()
+        deferred = {}
+        audio = dict(encoding="pcm_s16le", sample_rate=16000, channels=1, data="AAA=")
+        cancelled, empty, retry = (str(uuid.uuid4()) for _ in range(3))
+        phone.put(event(cancelled, "cancelled"), event(cancelled, "transcript", audio=audio))
+        speech = Mock()
+        ingest_received(store, phone.read_events(store.known()), speech, wake, deferred)
+        speech.transcribe.assert_not_called()
+        phone.put(event(empty, "transcript", audio=audio))
+        speech.transcribe.return_value = dict(text="", backend="test_asr", denoise="raw",
+                                               preprocess_ms=0, decode_ms=4)
+        ingest_received(store, phone.read_events(store.known()), speech, wake, deferred)
+        self.assertTrue(store.terminal(empty))
+        self.assertFalse(wake.is_set())
+        phone.put(event(retry, "transcript", audio=audio))
+        speech.transcribe.side_effect = RuntimeError("local speech is unavailable")
+        ingest_received(store, phone.read_events(store.known()), speech, wake, deferred)
+        self.assertIn(retry, deferred)
+        self.assertNotIn(retry, store.known())
+        self.assertEqual(phone.read_events(store.known() | deferred.keys()), [])
+        self.assertEqual(store.unwritten(), [])
+        self.assertEqual(store.snapshot()["cards"], [])
+
+    def test_audio_validates_identity_format_and_size(self):
+        uid = str(uuid.uuid4())
+        audio = dict(encoding="pcm_s16le", sample_rate=16000, channels=1, data="AAA=")
+        good = event(uid, "transcript", audio=audio)
+        wrong = str(uuid.uuid4())
+        cases = [(good, wrong), (dict(good, kind="listening"), uid),
+                 (dict(good, text="shadow transcript"), uid)]
+        for field, value in (("encoding","wav"), ("sample_rate",8000), ("channels",True),
+                             ("data","!"), ("data","AQ=="), ("data",""), ("data","A"*350000)):
+            cases.append((dict(good, audio={**audio, field: value}), uid))
+        for payload, eid in cases:
+            with self.assertRaises(ValueError):
+                read_wire_event(json.dumps(payload).encode(), eid)
+        pcm = bytes([255]) * MAX_PCM_BYTES
+        full = dict(good, audio={**audio, "data": base64.b64encode(pcm).decode("ascii")})
+        android_json = json.dumps(full).replace("/", "\\/").encode("ascii")
+        self.assertEqual(read_wire_event(android_json, uid)["pcm"], pcm)
+
     def test_diagnostic_variant_uses_its_own_mailbox_and_receiver(self):
         uid = str(uuid.uuid4())
         phone = Mailbox(diagnostic=True)

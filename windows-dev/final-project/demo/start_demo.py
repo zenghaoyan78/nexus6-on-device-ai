@@ -52,7 +52,9 @@ def main():
         activity = (PACKAGE + ".diagnostic/" + PACKAGE + ".ProbeActivity"
                     if diagnostic else PACKAGE + "/.ProbeActivity")
         subprocess.run([adb, "-d", "shell", "am", "start", "-n", activity], check=True)
-        print("Tap USB demo (stop on FAR) on the phone to start.")
+        print("For computer speech recognition, wait for 'PC speech ready' in the dashboard, "
+              "then tap 'USB demo (Windows speech)' on the phone. "
+              "Choose 'USB demo (stop on FAR)' for the phone-only recognizer.")
     args = [sys.executable, str(HERE / "host.py"), "--open", "--port", "0"]
     if diagnostic and choice == "2":
         args.append("--diagnostic")

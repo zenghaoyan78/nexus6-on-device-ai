@@ -4,6 +4,8 @@ For a quick look, open [Demo-Rehearsal.html](../../../Demo-Rehearsal.html) in a 
 
 ## Connect the team phone
 
+For the Windows speech pipeline, use [Start-Desktop-Voice.cmd and the PC setup guide](../../../Desktop-Voice.md). The following menu instructions run the original phone recognition mode.
+
 1. Extract the full team folder. Put `Nexus6Lab-Diagnostic.apk` and `Nexus6Lab-Diagnostic.apk.sha256` beside the [team README](../../../README.md). Use Python 3.9 or newer and Android platform-tools with `adb` on PATH.
 2. Connect the Nexus 6 using a USB data cable. Unlock it, allow USB debugging for the computer and return to the Android home screen. Run `adb -d get-state` and expect `device`.
 3. On Windows open `Start-Windows.cmd` in this folder. On macOS open a terminal here and run `python3 start_demo.py`. In the team folder the menu should say **Diagnostic**. Choose **3** to check the APK and install it if absent. A different installed diagnostic build stops the check. Ask the device owner before updating. The standard app and its data are separate.
@@ -25,11 +27,11 @@ In this demo, two pulses mean the 1.6 s cancellation window after microphone rel
 
 Stop standby and tap **Voice trial**. Look for the title **Diagnostic voice trial**. Raise the phone after uncovering the sensor and speak after one pulse. Here, two pulses mean recording ended. When the result appears, tap **Replay** to listen or **Save WAV** to keep the sample. Save before tapping **Try again** or leaving the screen.
 
-**Save WAV** becomes available after audio is captured. Saving replaces the last manually saved sample in the diagnostic app. The standard app's voice trial has no save button. The USB demo and standby modes do not save audio.
+**Save WAV** becomes available after audio is captured. Saving replaces the last manually saved sample in the diagnostic app. The USB demo has its own temporary audio handoff when Windows speech is selected.
 
 ## What stays on each device
 
-The phone recognizes speech offline. It stores committed text, status events and private timing records. The computer reads events over USB and uses local rules to draft emails, calendar entries or notes. It retains a local history in `.nexus6-demo/diagnostic.sqlite3` under the user's home directory. Reconnecting can bring earlier drafts onto the screen. Use test sentences and review the visible history before projecting.
+In phone recognition mode the device recognizes speech offline and transfers accepted text. Windows speech mode holds raw audio on the phone until confirmation, then transfers it to the computer for local ASR. A face-down cancellation before double vibration discards the audio. The computer generates email, calendar and note drafts and retains transcript, draft and timing history in `.nexus6-demo/diagnostic.sqlite3` under the user's home directory. Reconnecting can bring earlier drafts onto the screen. Use test sentences and review visible history before projecting.
 
 The dashboard shows the sample count, median and 95th percentile of valid phone receipts on this computer. Timing starts at microphone release and ends when Android's notification call returns. It includes the undo window, remaining speech processing, drafting and USB transfer. It does not measure when the user sees or opens the notification.
 

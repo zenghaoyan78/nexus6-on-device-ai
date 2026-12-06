@@ -23,6 +23,8 @@ import org.json.JSONObject;
 /** Receives one local draft from the USB host. The manifest restricts senders to the shell permission. */
 public final class DemoResultReceiver extends BroadcastReceiver {
     private static final int MAX_BYTES = 65536;
+    // Eight seconds of PCM may expand again when a JSON writer escapes base64 slashes.
+    private static final int MAX_EVENT_BYTES = 768 * 1024;
 
     @Override public void onReceive(Context context, Intent intent) {
         try {
@@ -39,7 +41,11 @@ public final class DemoResultReceiver extends BroadcastReceiver {
             String body = field(draft, "body", 8192);
             File dir = new File(context.getFilesDir(), "demo/results");
             File receipt = new File(dir, id + ".json");
-            if (receipt.isFile()) return; // Includes dismissed/opened notifications; the first draft wins.
+            UsbAudioSpool audioSpool = new UsbAudioSpool(context.getFilesDir());
+            if (receipt.isFile()) {
+                audioSpool.remove(id);
+                return; // Includes dismissed/opened notifications; the first draft wins.
+            }
             File event = new File(context.getFilesDir(), "demo/events/" + id + ".json");
             JSONObject source = new JSONObject(read(event));
             if (!"transcript".equals(source.optString("kind")) || !id.equals(source.optString("utterance_id"))
@@ -76,6 +82,7 @@ public final class DemoResultReceiver extends BroadcastReceiver {
                 out.getFD().sync();
             }
             if (!staging.renameTo(receipt)) throw new IOException("commit");
+            audioSpool.remove(id);
         } catch (IOException | JSONException | RuntimeException e) {
             Log.w("Nexus6Demo", "Draft delivery refused or incomplete (" + e.getClass().getSimpleName() + ")");
         }
@@ -95,7 +102,7 @@ public final class DemoResultReceiver extends BroadcastReceiver {
             byte[] buf = new byte[1024];
             int n;
             while ((n = in.read(buf)) != -1) {
-                if (out.size() + n > MAX_BYTES) throw new IOException("oversize");
+                if (out.size() + n > MAX_EVENT_BYTES) throw new IOException("oversize");
                 out.write(buf, 0, n);
             }
             return new String(out.toByteArray(), StandardCharsets.UTF_8);

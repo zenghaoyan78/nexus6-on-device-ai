@@ -3,6 +3,7 @@ package edu.rutgers.ondevice.probe;
 import android.content.Context;
 import android.hardware.*;
 import android.os.*;
+import android.util.Base64;
 import java.io.*;
 import java.nio.charset.StandardCharsets;
 import java.util.UUID;
@@ -21,6 +22,7 @@ final class DemoTurn implements SensorEventListener, VoiceEngine.Listener {
     private final Context context;
     private final Owner owner;
     private final boolean closeOnFar;
+    private final boolean usbSpeech;
     private final SensorManager sensors;
     private final Handler main = new Handler(Looper.getMainLooper());
     private final String id = UUID.randomUUID().toString();
@@ -28,6 +30,7 @@ final class DemoTurn implements SensorEventListener, VoiceEngine.Listener {
     private final File events;
     private VoiceEngine voice;
     private String pendingText;
+    private byte[] pendingAudio;
     private long captureEndElapsedMs = -1;
     private int captureEndBoot = -1;
     private boolean ended, accepted, inputClosed;
@@ -40,11 +43,12 @@ final class DemoTurn implements SensorEventListener, VoiceEngine.Listener {
     };
     private final Runnable accept = this::acceptClose;
 
-    DemoTurn(Context context, SensorManager sensors, boolean closeOnFar, Owner owner) {
+    DemoTurn(Context context, SensorManager sensors, boolean closeOnFar, boolean usbSpeech, Owner owner) {
         this.context = context;
         this.sensors = sensors;
         this.owner = owner;
         this.closeOnFar = closeOnFar;
+        this.usbSpeech = usbSpeech;
         events = new File(context.getFilesDir(), "demo/events");
     }
 
@@ -54,7 +58,7 @@ final class DemoTurn implements SensorEventListener, VoiceEngine.Listener {
             failed("Flip cancellation sensor unavailable", null);
             return;
         }
-        voice = new VoiceEngine(context, false, false, this);
+        voice = usbSpeech ? VoiceEngine.forUsb(context, this) : new VoiceEngine(context, false, false, this);
         voice.start(nearNs, id);
     }
 
@@ -96,19 +100,25 @@ final class DemoTurn implements SensorEventListener, VoiceEngine.Listener {
         accepted = true;
         sensors.unregisterListener(this);
         pulse(2);
-        owner.status("Turn accepted. Waiting for offline transcription.");
+        owner.status(usbSpeech ? "Turn accepted for Windows speech recognition."
+                : "Turn accepted. Waiting for offline transcription.");
         commitIfReady();
     }
 
-    @Override public void result(String text, byte[] ignored) {
+    @Override public void result(String text, byte[] audio) {
         if (ended) return;
         pendingText = text;
+        if (usbSpeech) {
+            if (audio == null || audio.length == 0) { failed("No recorded speech", null); return; }
+            pendingAudio = audio;
+        }
         commitIfReady();
     }
 
     private void commitIfReady() {
-        if (!ended && accepted && pendingText != null && emit("transcript", pendingText))
-            finish("Saved on phone. Waiting for computer.");
+        if (!ended && accepted && (usbSpeech ? pendingAudio != null : pendingText != null)
+                && emit("transcript", pendingText))
+            finish(usbSpeech ? "Waiting for USB speech recognition." : "Saved on phone. Waiting for computer.");
     }
 
     @Override public void failed(String message, byte[] ignored) {
@@ -135,8 +145,13 @@ final class DemoTurn implements SensorEventListener, VoiceEngine.Listener {
             if (!events.isDirectory() && !events.mkdirs()) throw new IOException("event directory");
             JSONObject row = new JSONObject().put("event_id", eventId).put("utterance_id", id)
                     .put("kind", kind).put("at_ms", System.currentTimeMillis());
-            if (text != null) {
-                row.put("text", text);
+            if ("transcript".equals(kind)) {
+                if (usbSpeech) {
+                    new UsbAudioSpool(context.getFilesDir()).track(id);
+                    row.put("audio", new JSONObject().put("encoding", "pcm_s16le")
+                            .put("sample_rate", 16000).put("channels", 1)
+                            .put("data", Base64.encodeToString(pendingAudio, Base64.NO_WRAP)));
+                } else row.put("text", text);
                 if (captureEndBoot >= 0 && captureEndElapsedMs >= 0)
                     row.put("capture_end_elapsed_ms", captureEndElapsedMs).put("capture_end_boot", captureEndBoot);
             }
@@ -150,6 +165,7 @@ final class DemoTurn implements SensorEventListener, VoiceEngine.Listener {
             return true;
         } catch (Exception e) {
             partial.delete();
+            if (usbSpeech && "transcript".equals(kind)) new UsbAudioSpool(context.getFilesDir()).remove(id);
             finish("Could not save demo event. Check available storage.");
             return false;
         }
@@ -161,6 +177,7 @@ final class DemoTurn implements SensorEventListener, VoiceEngine.Listener {
         main.removeCallbacksAndMessages(null);
         sensors.unregisterListener(this);
         pendingText = null;
+        pendingAudio = null;
         if (voice != null) { voice.close(); voice = null; }
         owner.finished(message);
     }

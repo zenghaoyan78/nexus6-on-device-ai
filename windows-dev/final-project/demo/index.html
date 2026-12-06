@@ -24,6 +24,8 @@ h1 { font-size: clamp(23px,2.5vw,36px); font-weight: 580; margin: 0; letter-spac
 #latency { color: var(--muted); font-size: .92rem; margin: 8px 0 }
 #detail { color: var(--muted); font-size: 14px; margin: 8px 0 }
 #detail:empty { display: none }
+#speech { color: var(--muted); font-size: 14px; margin: 8px 0 }
+#speech:empty { display: none }
 .signal { justify-content: space-between; margin: 24px 0; padding: clamp(22px,3.7vw,60px); background: #1b302e; border: 1px solid #344b47; border-radius: 22px; min-height: clamp(195px,25vh,310px) }
 .signal[data-kind=cancelled], .signal[data-kind=error] { --accent: var(--danger) }
 .signal-text { min-width: 0 }
@@ -60,6 +62,7 @@ h2 { font-size: clamp(22px,2vw,32px); font-weight: 560; letter-spacing: -.035em;
 <header><h1>Nexus 6 · Voice console</h1>
 <div class="meta"><span id="mode">Connecting</span><span id="connection" role="status">Waiting for host</span><button type="button" id="restart" hidden>Replay from start</button></div></header>
 <p id="detail"></p>
+<p id="speech" role="status"></p>
 <p id="latency" hidden></p>
 <main>
 <section class="signal" id="signal" aria-labelledby="headline">
@@ -78,8 +81,8 @@ const labels = {
   listening: ['Listening', '1 pulse · Microphone open', 1],
   closed: ['Turn accepted', '2 pulses · Undo window closed', 2],
   cancelled: ['Discarded', '3 pulses · Capture cancelled', 3],
-  transcript: ['Transcribed', 'Text received by host', 0],
-  error: ['Capture error', 'Check the handset', 0]
+  transcript: ['Transcribed', 'Transcript ready', 0],
+  error: ['No draft', 'Try the turn again', 0]
 };
 const connections = {
   replaying: 'Replaying', complete: 'Replay complete', connected: 'USB connected',
@@ -130,13 +133,25 @@ function render(state) {
   element('connection').textContent = connections[state.connection] || 'Unknown state';
   element('connection').classList.toggle('online', online);
   element('detail').textContent = state.detail || '';
-  const latency = state.latency;
+  const speech = state.speech_timing;
+  const stages = [];
+  if (speech) {
+    for (const [name, key] of [['ADB read', 'read_ms'], ['Audio filter', 'preprocess_ms'], ['Speech decode', 'decode_ms'], ['Draft', 'draft_ms']]) {
+      if (Number.isFinite(speech[key])) stages.push(name + ' ' + Math.round(speech[key]) + ' ms');
+    }
+  }
+  element('speech').textContent = [
+    state.speech_status, speech && 'Last PC turn (' + speech.backend + ', ' + speech.denoise + ')',
+    ...stages
+  ].filter(Boolean).join(' · ');
+  const hasPCReceipts = state.desktop_latency?.count > 0;
+  const latency = hasPCReceipts ? state.desktop_latency : state.latency;
   const showLatency = !isReplay && latency?.count > 0
     && Number.isFinite(latency.median_ms) && Number.isFinite(latency.p95_ms);
   const summary = element('latency');
   summary.hidden = !showLatency;
   summary.textContent = showLatency
-    ? `Capture close to notification · Median ${(latency.median_ms / 1000).toFixed(2)} s · P95 ${(latency.p95_ms / 1000).toFixed(2)} s · ${latency.count} handset receipt${latency.count === 1 ? '' : 's'} on this host`
+    ? `${hasPCReceipts ? 'Windows speech' : 'All USB modes'} · Mic close to Android notification · Median ${(latency.median_ms / 1000).toFixed(2)} s · P95 ${(latency.p95_ms / 1000).toFixed(2)} s · ${latency.count} handset receipt${latency.count === 1 ? '' : 's'}`
     : '';
   const events = state.events;
   const cancelled = new Set(events.filter(e => e.kind === 'cancelled').map(e => e.utterance_id));
@@ -204,7 +219,7 @@ async function poll() {
     signal('offline', 'Host unavailable', 'Waiting to reconnect');
   } finally {
     clearTimeout(timeout);
-    setTimeout(poll, 300);
+    setTimeout(poll, sourceOnline && !document.hidden ? 140 : 650);
   }
 }
 document.addEventListener('visibilitychange', () => {
