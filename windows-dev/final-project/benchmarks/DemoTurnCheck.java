@@ -21,6 +21,10 @@ public final class DemoTurnCheck {
     private void start(String name) { start(name, true); }
 
     private void start(String name, boolean closeOnFar) {
+        start(name, closeOnFar, false);
+    }
+
+    private void start(String name, boolean closeOnFar, boolean usbSpeech) {
         File base = new File(root, name);
         events = new File(base, "demo/events");
         Handler.clear();
@@ -28,7 +32,7 @@ public final class DemoTurnCheck {
         VoiceEngine.farCount = finishes = 0;
         terminalKind = null;
         farRequested = false;
-        turn = new DemoTurn(new Context(base), new SensorManager(), closeOnFar, new DemoTurn.Owner() {
+        turn = new DemoTurn(new Context(base), new SensorManager(), closeOnFar, usbSpeech, new DemoTurn.Owner() {
             public void status(String text) { }
             public void recordOutcome(String id, String kind, boolean requested) {
                 java.util.UUID.fromString(id);
@@ -73,7 +77,7 @@ public final class DemoTurnCheck {
         expect(finishes == 1 && Vibrator.pulses.toString().equals(pulses), "late callback side effect");
     }
 
-    private void run() {
+    private void run() throws Exception {
         expect(DemoLatency.elapsed(1234, 42, 4567, 42, true) == 3333, "same-boot elapsed");
         expect(DemoLatency.elapsed(1234, 42, 4567, 43, true) == -1, "reboot");
         expect(DemoLatency.elapsed(1234, -1, 4567, -1, true) == -1, "unknown boot");
@@ -131,6 +135,57 @@ public final class DemoTurnCheck {
         turn.abort();
         finished("[1]");
 
+        byte[] sample = new byte[256000];
+        for (int i = 0; i < sample.length; i++) sample[i] = (byte) i;
+        start("usb_cancel", true, true);
+        turn.processing(1234);
+        turn.result(null, sample);
+        Handler.advance(850);
+        faceDown();
+        finished("[1, 3]");
+        expect(!new File(root, "usb_cancel/demo/pending-audio").exists(), "cancel never stages audio");
+
+        start("usb_abort", true, true);
+        turn.processing(1234);
+        turn.result(null, sample);
+        turn.abort();
+        finished("[1]");
+        expect(!new File(root, "usb_abort/demo/pending-audio").exists(), "abort never stages audio");
+
+        start("usb_accept", true, true);
+        turn.processing(1234);
+        turn.result(null, sample);
+        Handler.advance(1599);
+        expect(events.list().length == 1 && !new File(root, "usb_accept/demo/pending-audio").exists(),
+                "USB audio held in memory until grace ends");
+        Handler.advance(1);
+        finished("[1, 2]");
+
+        File base = new File(root, "cleanup");
+        UsbAudioSpool spool = new UsbAudioSpool(base);
+        File dir = new File(base, "demo/events");
+        expect(dir.mkdirs(), "test event directory");
+        String id = java.util.UUID.randomUUID().toString();
+        File legacy = new File(dir, java.util.UUID.randomUUID().toString() + ".json");
+        expect(legacy.createNewFile(), "legacy fixture");
+        File payload = new File(dir, id + ".json");
+        File partial = new File(dir, id + ".partial");
+        spool.track(id);
+        expect(payload.createNewFile(), "pending event");
+        File marker = new File(base, "demo/pending-audio/" + id);
+        long created = marker.lastModified();
+        expect(spool.sweep(created + UsbAudioSpool.RETAIN_MS - 1, false) == 1 && payload.exists(), "retain before deadline");
+        spool.sweep(created + UsbAudioSpool.RETAIN_MS, false);
+        expect(!payload.exists() && !marker.exists(), "expire at deadline");
+        spool.track(id);
+        expect(partial.createNewFile(), "interrupted publish");
+        spool.sweep(created, true);
+        expect(!partial.exists() && !marker.exists(), "stop cleans partial");
+        spool.track(id);
+        expect(payload.createNewFile(), "accepted event");
+        spool.remove(id);
+        expect(!payload.exists() && !marker.exists() && legacy.exists(), "ack removes only indexed audio");
+
         start("error", false);
         turn.failed("Recognition failed", null);
         finished("[1]");
@@ -142,7 +197,7 @@ public final class DemoTurnCheck {
         finished("[1]");
     }
 
-    public static void main(String[] args) {
+    public static void main(String[] args) throws Exception {
         new DemoTurnCheck(new File(args[0])).run();
     }
 }
