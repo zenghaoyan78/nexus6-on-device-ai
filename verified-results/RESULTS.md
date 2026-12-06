@@ -1,5 +1,7 @@
 # What the Nexus 6 tests show
 
+For the current USB-connected demo, see the [Windows ASR and noise measurements](desktop-speech.md) and [phone endpoint replay](desktop-endpoint.md). The measurements below describe the earlier phone-only baseline.
+
 **Keep Vosk small 0.15 for the next pilot.** On the Nexus 6, both models transcribed two fixed recordings correctly. The larger model took 4.9 times as long to decode the email command. The next pilot should check whether people can reliably start a recording and finish a sentence while lowering the phone.
 
 These measurements come from earlier builds. The English build and its new capture diagnostics still need a locked-screen test.
