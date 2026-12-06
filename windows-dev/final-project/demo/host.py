@@ -1,6 +1,7 @@
 """Local Nexus 6 demo host. Run with --replay for a phone-free rehearsal."""
 import argparse
 import base64
+import binascii
 import json
 import os
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
@@ -19,6 +20,14 @@ PACKAGE = "edu.rutgers.ondevice.probe"
 REMOTE = "files/demo"
 UI = Path(__file__).with_name("index.html")
 KINDS = ("listening", "closed", "cancelled", "transcript", "error")
+MAX_PCM_BYTES = 16000 * 2 * 8
+
+
+def latency_summary(rows):
+    timings = [row[0] for row in rows]
+    count = len(timings)
+    return dict(count=count, median_ms=median(timings) if count else None,
+                p95_ms=timings[(95 * count - 1) // 100] if count else None)
 
 
 def valid_id(value):
@@ -44,11 +53,46 @@ def clean_event(value):
     return event
 
 
+def read_wire_event(data, eid):
+    # Android emits a single ASCII base64 value. No binary PCM passes through adb shell.
+    max_base64_chars = 4 * ((MAX_PCM_BYTES + 2) // 3)
+    # Android JSON may escape each slash in a perfectly valid base64 string.
+    if len(data) > 2 * max_base64_chars + 16384:
+        raise ValueError("oversize event")
+    record = json.loads(data)
+    if not valid_id(eid) or not isinstance(record, dict) or record.get("event_id") != eid:
+        raise ValueError("invalid event identity")
+    if record.get("kind") == "transcript" and record.get("utterance_id") != eid:
+        raise ValueError("invalid commit ID")
+    if "audio" not in record:
+        return clean_event(record)
+    if record.get("kind") != "transcript" or "text" in record:
+        raise ValueError("audio requires a committed audio-only event")
+    wire = record["audio"]
+    if (not isinstance(wire, dict) or wire.get("encoding") != "pcm_s16le"
+            or type(wire.get("sample_rate")) is not int or wire["sample_rate"] != 16000
+            or type(wire.get("channels")) is not int or wire["channels"] != 1
+            or not isinstance(wire.get("data"), str) or len(wire["data"]) > max_base64_chars):
+        raise ValueError("invalid PCM format")
+    try:
+        pcm = base64.b64decode(wire["data"], validate=True)
+    except (ValueError, binascii.Error) as exc:
+        raise ValueError("invalid PCM encoding") from exc
+    if not 2 <= len(pcm) <= MAX_PCM_BYTES or len(pcm) % 2:
+        raise ValueError("invalid PCM length")
+    event = {key: record.get(key) for key in ("event_id", "utterance_id", "kind", "at_ms")}
+    if type(event["at_ms"]) is not int or not 0 <= event["at_ms"] < 2**63:
+        raise ValueError("invalid timestamp")
+    event["pcm"] = pcm
+    return event
+
+
 class Store:
     def __init__(self, path, mode):
         self.mode = mode
         self.connection = "replaying" if mode == "replay" else "disconnected"
         self.detail = ""
+        self.speech_status = ""
         self.lock = threading.RLock()
         self.db = sqlite3.connect(path, check_same_thread=False)
         self.db.row_factory = sqlite3.Row
@@ -63,6 +107,9 @@ class Store:
             self.db.execute("CREATE TABLE IF NOT EXISTS ignored_events (event_id TEXT PRIMARY KEY)")
             self.db.execute("""CREATE TABLE IF NOT EXISTS notification_timings (
                 utterance_id TEXT PRIMARY KEY, delay_ms INTEGER NOT NULL)""")
+            self.db.execute("""CREATE TABLE IF NOT EXISTS speech_timings (
+                utterance_id TEXT PRIMARY KEY, backend TEXT, denoise TEXT, read_ms REAL,
+                preprocess_ms REAL, decode_ms REAL, draft_ms REAL)""")
 
     def status(self, connection, detail=""):
         with self.lock:
@@ -76,7 +123,12 @@ class Store:
         with self.lock, self.db:
             self.db.execute("INSERT OR IGNORE INTO ignored_events VALUES (?)", (eid,))
 
-    def ingest(self, values):
+    def terminal(self, uid):
+        with self.lock:
+            return self.db.execute("""SELECT 1 FROM events WHERE utterance_id=?
+                AND kind IN ('transcript','cancelled','error')""", (uid,)).fetchone() is not None
+
+    def ingest(self, values, speech_timing=None):
         events = sorted(map(clean_event, values), key=lambda e: (e["at_ms"], KINDS.index(e["kind"])))
         with self.lock, self.db:
             for event in events:
@@ -94,18 +146,27 @@ class Store:
                     continue
                 self.db.execute("INSERT INTO events VALUES (?, ?, ?, ?, ?)",
                                 (event["event_id"], uid, kind, event["at_ms"], event.get("text")))
+                if kind == "transcript" and speech_timing is not None:
+                    self.db.execute("""INSERT INTO speech_timings
+                        (utterance_id, backend, denoise, read_ms, preprocess_ms, decode_ms)
+                        VALUES (?,?,?,?,?,?)""", (uid, *speech_timing))
 
     def unwritten(self):
         with self.lock:
-            return [dict(r) for r in self.db.execute("""SELECT events.utterance_id,text FROM events
+            return [dict(r) for r in self.db.execute("""SELECT events.utterance_id,text,
+                speech_timings.utterance_id IS NOT NULL AS desktop_speech FROM events
                 LEFT JOIN cards ON events.utterance_id=cards.utterance_id
+                LEFT JOIN speech_timings ON events.utterance_id=speech_timings.utterance_id
                 WHERE kind='transcript' AND cards.utterance_id IS NULL ORDER BY events.rowid""")]
 
-    def save_card(self, card, source, status="pending"):
+    def save_card(self, card, source, status="pending", draft_ms=None):
         with self.lock, self.db:
             self.db.execute("""INSERT OR REPLACE INTO cards
                 (utterance_id,type,title,body,source,status) VALUES (?,?,?,?,?,?)""",
                 (card["utterance_id"], card["type"], card["title"], card["body"], source, status))
+            if draft_ms is not None:
+                self.db.execute("UPDATE speech_timings SET draft_ms=? WHERE utterance_id=?",
+                                (draft_ms, card["utterance_id"]))
 
     def accept_receipt(self, receipt):
         """Atomically store the phone's authoritative draft and optional device-clock timing."""
@@ -139,11 +200,13 @@ class Store:
             for event in events:
                 if event["text"] is None:
                     del event["text"]
-            timings = [row[0] for row in self.db.execute("SELECT delay_ms FROM notification_timings ORDER BY delay_ms")]
-            count = len(timings)
-            latency = dict(count=count, median_ms=median(timings) if count else None,
-                           p95_ms=timings[(95 * count - 1) // 100] if count else None)
+            latency = latency_summary(self.db.execute("SELECT delay_ms FROM notification_timings ORDER BY delay_ms"))
+            desktop_latency = latency_summary(self.db.execute("""SELECT delay_ms FROM notification_timings
+                JOIN speech_timings USING (utterance_id) ORDER BY delay_ms"""))
+            speech = self.db.execute("SELECT * FROM speech_timings ORDER BY rowid DESC LIMIT 1").fetchone()
             return dict(mode=self.mode, connection=self.connection, detail=self.detail, events=events, latency=latency,
+                        desktop_latency=desktop_latency, speech_status=self.speech_status,
+                        speech_timing=dict(speech) if speech else None,
                         cards=[dict(r) for r in self.db.execute("SELECT * FROM cards ORDER BY rowid")])
 
 
@@ -151,10 +214,14 @@ class Adb:
     def __init__(self, executable="adb", serial=None, diagnostic=False):
         self.executable = executable
         self.target = ["-s", serial] if serial else ["-d"]
+        self.serial = serial
+        self.verified_commits = set()
         self.diagnostic = diagnostic
         self.package = PACKAGE + ".diagnostic" if diagnostic else PACKAGE
 
     def pinned(self):
+        if self.serial:
+            return self
         serial = self.command("get-serialno").strip().decode("ascii")
         if not serial or serial == "unknown":
             raise ConnectionError("USB serial unavailable")
@@ -179,13 +246,16 @@ class Adb:
         for name in (names or b"").decode("ascii", "replace").splitlines():
             if not name.endswith(".json") or not valid_id(name[:-5]) or name[:-5] in known:
                 continue
-            data = self.command("shell", "run-as", self.package, "cat", REMOTE + "/events/" + name)
+            started = time.perf_counter()
+            data = self.command("shell", "run-as", self.package, "cat", REMOTE + "/events/" + name, missing_ok=True)
+            if data is None:
+                continue  # Receipt, stop or expiry may remove a file after the directory listing.
             try:
-                event = clean_event(json.loads(data))
-                if event["event_id"] != name[:-5]:
-                    raise ValueError("phone event filename and ID differ")
-                if event["kind"] == "transcript" and event["event_id"] != event["utterance_id"]:
-                    raise ValueError("invalid commit ID")
+                event = read_wire_event(data, name[:-5])
+                if "pcm" in event:
+                    event["read_ms"] = (time.perf_counter() - started) * 1000
+                if event["kind"] == "transcript":
+                    self.verified_commits.add(event["event_id"])
             except (ValueError, RecursionError):
                 if ignore is None:
                     raise
@@ -212,79 +282,189 @@ class Adb:
             receipt["capture_to_notification_ms"] = result["capture_to_notification_ms"]
         return receipt
 
-    def deliver(self, card):
-        existing = self.receipt(card["utterance_id"])
-        if existing is not None:
-            return existing
+    def deliver(self, card, checked_receipt=False):
+        if not checked_receipt:
+            existing = self.receipt(card["utterance_id"])
+            if existing is not None:
+                self.verified_commits.discard(card["utterance_id"])
+                return existing
         # The cable may have been moved since a previous session. Prove this phone
         # owns the committed turn before sending any draft contents to it.
         uid = card["utterance_id"]
-        source = self.command("shell", "run-as", self.package, "cat", REMOTE + "/events/" + uid + ".json",
-                              missing_ok=True)
-        if source is None:
-            return None
-        event = clean_event(json.loads(source))
-        if event["event_id"] != uid or event["utterance_id"] != uid or event["kind"] != "transcript":
-            return None
+        if uid not in self.verified_commits:
+            source = self.command("shell", "run-as", self.package, "cat", REMOTE + "/events/" + uid + ".json",
+                                  missing_ok=True)
+            if source is None or read_wire_event(source, uid)["kind"] != "transcript":
+                return None
         encoded = base64.b64encode(json.dumps(card, ensure_ascii=False).encode("utf-8")).decode("ascii")
         receiver = PACKAGE + ".DemoResultReceiver" if self.diagnostic else ".DemoResultReceiver"
         self.command("shell", "am", "broadcast", "-n", self.package + "/" + receiver, "--es", "payload", encoded)
-        return self.receipt(card["utterance_id"])
+        receipt = self.receipt(uid)
+        if receipt is not None:
+            self.verified_commits.discard(uid)
+        return receipt
 
 
-def prepare(store, generate, adb=None):
+def prepare(store, generate, adb=None, desktop_only=False):
+    checked = set()
     for item in store.unwritten():
         uid = item["utterance_id"]
-        existing = adb.receipt(uid) if adb else None
-        if existing is not None:
-            store.accept_receipt(existing)
+        if desktop_only and not item["desktop_speech"]:
             continue
+        if adb is not None and not item["desktop_speech"]:
+            existing = adb.receipt(uid)
+            if existing is not None:
+                store.accept_receipt(existing)
+                continue
+            checked.add(uid)
+        started = time.perf_counter()
         card, info = generate(uid, item["text"])
+        elapsed = (time.perf_counter() - started) * 1000
         source = info["source"]
         if source == "template" and info.get("reason") != "not_configured":
             source = "template_fallback"
-        store.save_card(card, source)
+        store.save_card(card, source, draft_ms=elapsed)
+    return checked
 
 
 def return_drafts(store, adb, generate):
     if not store.pending() and not store.unwritten():
         return
     adb = adb.pinned()
-    prepare(store, generate, adb)
+    checked = prepare(store, generate, adb)
     for card in store.pending():
-        received = adb.deliver(card)
+        received = adb.deliver(card, checked_receipt=card["utterance_id"] in checked)
         if received is not None:
             store.accept_receipt(received)
 
 
+class SpeechWorker:
+    """One recognizer for this host. Audio is used in memory only."""
+
+    def __init__(self, store):
+        self.store = store
+        self.engine = None
+        self.next_load = 0
+
+    def warm(self):
+        if self.engine is not None or time.monotonic() < self.next_load:
+            return
+        self.store.speech_status = "Loading local speech recognition on this computer"
+        try:
+            from desktop_asr import DesktopASR
+            self.engine = DesktopASR()
+        except (ImportError, OSError, RuntimeError, ValueError) as exc:
+            self.next_load = time.monotonic() + 15
+            self.store.speech_status = "PC speech unavailable. Check the desktop voice launcher and local model."
+            print(f"Desktop speech setup: {exc}", flush=True)
+        else:
+            self.store.speech_status = f"PC speech ready · {self.engine.backend}"
+
+    def transcribe(self, pcm):
+        self.warm()
+        if self.engine is None:
+            raise RuntimeError("desktop speech unavailable")
+        try:
+            return self.engine.transcribe(pcm)
+        except (OSError, ValueError, RuntimeError):
+            self.close()
+            self.store.speech_status = "PC speech interrupted. Retrying the accepted turn."
+            self.next_load = time.monotonic() + 5
+            raise
+
+    def close(self):
+        if self.engine is not None:
+            self.engine.close()
+            self.engine = None
+
+
+def ingest_received(store, records, speech, wake, deferred):
+    # Display handset state and apply any known cancel before starting a local decode.
+    store.ingest([event for event in records if "pcm" not in event])
+    if any(e["kind"] == "transcript" and "pcm" not in e for e in records):
+        wake.set()
+    for event in records:
+        if "pcm" not in event:
+            continue
+        uid = event["utterance_id"]
+        if store.terminal(uid):
+            store.ignore(event["event_id"])
+            continue
+        try:
+            recognition = speech.transcribe(event["pcm"])
+        except (RuntimeError, OSError, ValueError):
+            # Leave the phone copy eligible for retry. Never store a fabricated transcript.
+            deferred[event["event_id"]] = time.monotonic() + 15
+            continue
+        out = {key: event[key] for key in ("event_id", "utterance_id", "kind", "at_ms")}
+        transcript = recognition["text"].strip()
+        if not transcript or len(transcript) > 4000:
+            out["kind"] = "error"
+            store.ingest([out])
+            store.speech_status = "No usable speech recognized. Try the turn again."
+            continue
+        out["text"] = transcript
+        timing = (recognition["backend"], recognition["denoise"], event["read_ms"],
+                  recognition["preprocess_ms"], recognition["decode_ms"])
+        store.ingest([out], timing)
+        store.speech_status = f"PC speech ready · {recognition['backend']}"
+        wake.set()
+
+
 def poll(store, adb, stop, generate):
+    active_adb = None
+    wake = threading.Event()
+    speech = SpeechWorker(store)
+
     def drafts_loop():
         while not stop.is_set():
+            wake.clear()
+            target = active_adb
             try:
-                return_drafts(store, adb, generate)
+                if target is not None:
+                    return_drafts(store, target, generate)
+                else:
+                    prepare(store, generate, desktop_only=True)
             except (OSError, subprocess.TimeoutExpired, ValueError, sqlite3.Error):
                 # Writes stay pending across disconnections. The main poll reports link state.
                 store.delivery_detail = "Waiting to verify the phone receipt"
             else:
                 store.delivery_detail = ""
-            stop.wait(0.65)
+            wake.wait(0.65)
 
     store.delivery_detail = ""
     writer = threading.Thread(target=drafts_loop, daemon=True)
     writer.start()
     try:
+        speech.warm()
+        deferred = {}
+        reconnect_wait = 0.25
         while not stop.is_set():
             try:
-                store.ingest(adb.read_events(store.known(), store.ignore))
+                if active_adb is None:
+                    active_adb = adb.pinned()
+                    wake.set()
+                deferred = {eid: due for eid, due in deferred.items() if due > time.monotonic()}
+                records = active_adb.read_events(store.known() | deferred.keys(), store.ignore)
                 store.status("connected", store.delivery_detail)
+                ingest_received(store, records, speech, wake, deferred)
+                del records
+                reconnect_wait = 0.25
+                delay = 0.12
             except (FileNotFoundError, ConnectionError, subprocess.TimeoutExpired) as exc:
                 detail = str(exc) if isinstance(exc, ConnectionError) else "ADB unavailable or timed out"
                 store.status("disconnected", detail)
+                active_adb = None
+                delay = reconnect_wait
+                reconnect_wait = min(2.0, reconnect_wait * 2)
             except (ValueError, OSError, sqlite3.Error):
                 store.status("error", "Invalid device record or local storage failure")
-            stop.wait(0.4)
+                delay = 0.65
+            stop.wait(delay)
     finally:
+        wake.set()
         writer.join()
+        speech.close()
 
 
 def replay(store, stop, generate=generate_model_draft, interval=1.2):
